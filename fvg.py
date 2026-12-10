@@ -46,6 +46,7 @@ def detect_bullish_fvg_and_raids(df: pd.DataFrame, symbol: str, tf: str, limit: 
 
     for fvg in fvgs:
         c1_idx = fvg['c1_idx']
+        c2_idx = fvg['c2_idx']
         c3_idx = fvg['c3_idx']
         imb_level = fvg['imb_level']
         ff_level = fvg['ff_level']
@@ -84,6 +85,7 @@ def detect_bullish_fvg_and_raids(df: pd.DataFrame, symbol: str, tf: str, limit: 
                 'level': target_level,
                 'break_idx': target_break_idx,
                 'c1_idx': c1_idx,
+                'c2_idx': c2_idx,
                 'c3_idx': c3_idx
             }
             
