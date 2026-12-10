@@ -23,6 +23,34 @@ def _safe_int_index(val: Any, length: int) -> Optional[int]:
     return None
 
 
+def to_closed_candle_index(index: Any, frame_length: int) -> Optional[int]:
+    """
+    Переводит индекс закрытой свечи (0..frame_length-2) в отрицательный индекс (-1, -2...),
+    где последняя свеча (frame_length - 1) считается текущей незакрытой (0) и исключается.
+    """
+    if index is None or isinstance(index, bool) or not isinstance(index, Integral):
+        return None
+    try:
+        idx = int(index)
+        length = int(frame_length)
+    except (TypeError, ValueError, OverflowError):
+        return None
+
+    last_closed_pos = length - 2
+    if last_closed_pos < 0 or not (0 <= idx <= last_closed_pos):
+        return None
+
+    return idx - (length - 1)
+
+
+def _format_fvg_snr_type(subtype: Any, direction_suffix: str) -> str:
+    raw = str(subtype) if subtype else "IMB"
+    suffix = f"_{direction_suffix}"
+    if raw.endswith(suffix):
+        return raw
+    return f"{raw}{suffix}"
+
+
 def _calculate_sl_percent(entry: Any, stop_loss: Any, sl_max: float) -> Optional[float]:
     try:
         entry_price = float(entry)
@@ -42,7 +70,7 @@ def _calculate_sl_percent(entry: Any, stop_loss: Any, sl_max: float) -> Optional
         return None
 
     sl_percent = abs(entry_price - stop_loss_price) / entry_price * 100.0
-    if not np.isfinite(sl_percent) or sl_percent > max_percent:  # Было >=, стало >
+    if not np.isfinite(sl_percent) or sl_percent > max_percent:
         return None
     return sl_percent
 
@@ -55,8 +83,13 @@ def _get_candle_type(open_p: float, close_p: float) -> str:
     return "FLAT"
 
 
-def _find_kl_snr(df: pd.DataFrame, fractal_index: int, raid_index: int, f_type: str, 
-    snr_candles: int = 5) -> Optional[Dict[str, Any]]:
+def _find_kl_snr(
+    df: pd.DataFrame,
+    fractal_index: int,
+    raid_index: int,
+    f_type: str,
+    snr_candles: int = 5,
+) -> Optional[Dict[str, Any]]:
     opens = df["open"].to_numpy()
     closes = df["close"].to_numpy()
 
@@ -95,60 +128,59 @@ def _find_kl_snr(df: pd.DataFrame, fractal_index: int, raid_index: int, f_type: 
 
 
 def _find_formed_snr(
-    df: pd.DataFrame, 
-    kl_info: Dict[str, Any], 
-    raid_index: int, 
-    f_type: str, 
+    df: pd.DataFrame,
+    kl_info: Dict[str, Any],
+    raid_index: int,
+    f_type: str,
     snr_candles: int = 5,
-    sl_max: float = 5.0
+    sl_max: float = 5.0,
 ) -> Optional[Dict[str, Any]]:
-    opens = df["open"].to_numpy()
     closes = df["close"].to_numpy()
     highs = df["high"].to_numpy()
     lows = df["low"].to_numpy()
-    
+
     kl_price = kl_info["level_price"]
     kl_right_idx = kl_info["right_index"]
-    
+
     end_idx = min(len(df), raid_index + snr_candles)
-    
+
     formation_idx = None
     for i in range(raid_index, end_idx + 1):
         if i >= len(df):
             break
         c = closes[i]
-        
+
         if f_type == "FH" and c < kl_price:
             formation_idx = i
             break
         elif f_type == "FL" and c > kl_price:
             formation_idx = i
             break
-            
+
     if formation_idx is None:
         return None
-        
+
     sub_highs = highs[kl_right_idx : formation_idx + 1]
     sub_lows = lows[kl_right_idx : formation_idx + 1]
-    
+
     if f_type == "FH":
         stop_loss = float(np.max(sub_highs))
     else:
         stop_loss = float(np.min(sub_lows))
-        
+
     entry = kl_price
     sl_percent = _calculate_sl_percent(entry, stop_loss, sl_max)
     if sl_percent is None:
         return None
-        
+
     candles_ago = len(df) - 1 - formation_idx
-    
+
     return {
         "entry": entry,
         "stop_loss": stop_loss,
         "sl_percent": round(sl_percent, 1),
         "candles_ago": candles_ago,
-        "formation_index": formation_idx
+        "formation_index": formation_idx,
     }
 
 
@@ -188,11 +220,11 @@ def analyze_snr_data(
         fractal_index = fractal.get("index")
         if fractal.get("status") != "Working" or fractal_type not in ["FH", "FL"]:
             continue
-        
+
         fractal_index_int = _safe_int_index(fractal_index, df_len)
         if fractal_index_int is None:
             continue
-            
+
         raid_index = fractal.get("broken_at")
         r_idx_int = _safe_int_index(raid_index, df_len)
 
@@ -201,23 +233,22 @@ def analyze_snr_data(
 
             if kl:
                 formed_snr = _find_formed_snr(df, kl, r_idx_int, fractal_type, snr_candles, sl_max)
-                if formed_snr:
-                    if formed_snr["candles_ago"] <= SNR_history:
-                        signal_data = {
-                            "type": fractal_type,
-                            "price": fractal["price"],
-                            "raid_candles_ago": df_len - 1 - r_idx_int,
-                            "kl_snr": kl,
-                            "entry": formed_snr["entry"],
-                            "stop_loss": formed_snr["stop_loss"],
-                            "sl_percent": formed_snr["sl_percent"],
-                            "candles_ago": formed_snr["candles_ago"],
-                            "formation_index": formed_snr["formation_index"]
-                        }
-                        if fractal_type == "FH":
-                            valid_fh_list.append(signal_data)
-                        else:
-                            valid_fl_list.append(signal_data)
+                if formed_snr and formed_snr["candles_ago"] <= SNR_history:
+                    signal_data = {
+                        "type": fractal_type,
+                        "price": fractal["price"],
+                        "raid_candles_ago": df_len - 1 - r_idx_int,
+                        "kl_snr": kl,
+                        "entry": formed_snr["entry"],
+                        "stop_loss": formed_snr["stop_loss"],
+                        "sl_percent": formed_snr["sl_percent"],
+                        "candles_ago": formed_snr["candles_ago"],
+                        "formation_index": formed_snr["formation_index"],
+                    }
+                    if fractal_type == "FH":
+                        valid_fh_list.append(signal_data)
+                    else:
+                        valid_fl_list.append(signal_data)
 
     best_fh = min(valid_fh_list, key=lambda x: x["candles_ago"]) if valid_fh_list else None
     best_fl = min(valid_fl_list, key=lambda x: x["candles_ago"]) if valid_fl_list else None
@@ -225,63 +256,78 @@ def analyze_snr_data(
     # Bullish FVG SNR (Long)
     if bullish_raids:
         for raid in bullish_raids:
-            raid_idx = raid.get('break_idx')
-            c1_idx = raid.get('c1_idx')
-            
+            raid_idx = raid.get("break_idx")
+            c1_idx = raid.get("c1_idx")
+
             r_idx_int = _safe_int_index(raid_idx, df_len)
             c1_idx_int = _safe_int_index(c1_idx, df_len)
-            
+
             if r_idx_int is not None and c1_idx_int is not None:
                 kl = _find_fvg_kl_snr_long(df, c1_idx_int, r_idx_int, snr_candles)
                 if kl:
                     formed = _find_fvg_formed_snr_long(df, kl, r_idx_int, snr_candles, sl_max, SNR_history)
                     if formed:
                         valid_fvg_snr_long_list.append({
-                            "type": f"{raid.get('subtype', 'IMB')}_bull",
+                            "type": _format_fvg_snr_type(raid.get("subtype"), "bull"),
+                            "kl_snr": kl,
                             "entry": formed["entry"],
                             "stop_loss": formed["stop_loss"],
                             "sl_percent": formed["sl_percent"],
                             "candles_ago": formed["candles_ago"],
-                            "formation_index": formed["formation_index"]
+                            "formation_index": formed["formation_index"],
                         })
 
-    best_fvg_snr_long = min(valid_fvg_snr_long_list, key=lambda x: x["candles_ago"]) if valid_fvg_snr_long_list else None
+    best_fvg_snr_long = (
+        min(valid_fvg_snr_long_list, key=lambda x: x["candles_ago"])
+        if valid_fvg_snr_long_list
+        else None
+    )
 
     # Bearish FVG SNR (Short)
     if bearish_raids:
         for raid in bearish_raids:
-            raid_idx = raid.get('break_idx')
-            c1_idx = raid.get('c1_idx')
-            
+            raid_idx = raid.get("break_idx")
+            c1_idx = raid.get("c1_idx")
+
             r_idx_int = _safe_int_index(raid_idx, df_len)
             c1_idx_int = _safe_int_index(c1_idx, df_len)
-            
+
             if r_idx_int is not None and c1_idx_int is not None:
                 kl = _find_fvg_kl_snr_short(df, c1_idx_int, r_idx_int, snr_candles)
                 if kl:
                     formed = _find_fvg_formed_snr_short(df, kl, r_idx_int, snr_candles, sl_max, SNR_history)
                     if formed:
                         valid_fvg_snr_short_list.append({
-                            "type": f"{raid.get('subtype', 'IMB')}_bear",
+                            "type": _format_fvg_snr_type(raid.get("subtype"), "bear"),
+                            "kl_snr": kl,
                             "entry": formed["entry"],
                             "stop_loss": formed["stop_loss"],
                             "sl_percent": formed["sl_percent"],
                             "candles_ago": formed["candles_ago"],
-                            "formation_index": formed["formation_index"]
+                            "formation_index": formed["formation_index"],
                         })
 
-    best_fvg_snr_short = min(valid_fvg_snr_short_list, key=lambda x: x["candles_ago"]) if valid_fvg_snr_short_list else None
+    best_fvg_snr_short = (
+        min(valid_fvg_snr_short_list, key=lambda x: x["candles_ago"])
+        if valid_fvg_snr_short_list
+        else None
+    )
 
     return {
         "symbol": symbol,
         "working_fh": best_fh,
         "working_fl": best_fl,
         "working_fvg_snr_long": best_fvg_snr_long,
-        "working_fvg_snr_short": best_fvg_snr_short
+        "working_fvg_snr_short": best_fvg_snr_short,
     }
 
 
-def _find_fvg_kl_snr_long(df: pd.DataFrame, c1_idx: int, raid_index: int, snr_candles: int = 5) -> Optional[Dict[str, Any]]:
+def _find_fvg_kl_snr_long(
+    df: pd.DataFrame,
+    c1_idx: int,
+    raid_index: int,
+    snr_candles: int = 5,
+) -> Optional[Dict[str, Any]]:
     opens = df["open"].to_numpy()
     closes = df["close"].to_numpy()
 
@@ -317,21 +363,21 @@ def _find_fvg_kl_snr_long(df: pd.DataFrame, c1_idx: int, raid_index: int, snr_ca
 
 
 def _find_fvg_formed_snr_long(
-    df: pd.DataFrame, 
-    kl_info: Dict[str, Any], 
-    raid_index: int, 
+    df: pd.DataFrame,
+    kl_info: Dict[str, Any],
+    raid_index: int,
     snr_candles: int = 5,
     sl_max: float = 5.0,
-    SNR_history: int = 10
+    SNR_history: int = 10,
 ) -> Optional[Dict[str, Any]]:
     closes = df["close"].to_numpy()
     lows = df["low"].to_numpy()
-    
+
     kl_price = kl_info["level_price"]
     kl_right_idx = kl_info["right_index"]
-    
+
     end_idx = min(len(df), raid_index + snr_candles)
-    
+
     formation_idx = None
     for i in range(raid_index, end_idx + 1):
         if i >= len(df):
@@ -339,13 +385,13 @@ def _find_fvg_formed_snr_long(
         if closes[i] > kl_price:
             formation_idx = i
             break
-            
+
     if formation_idx is None:
         return None
-        
+
     sub_lows = lows[kl_right_idx : formation_idx + 1]
     stop_loss = float(np.min(sub_lows))
-        
+
     entry = kl_price
     sl_percent = _calculate_sl_percent(entry, stop_loss, sl_max)
     if sl_percent is None:
@@ -358,7 +404,7 @@ def _find_fvg_formed_snr_long(
             break
 
     if is_invalidated:
-        return None  
+        return None
 
     candles_ago = len(df) - 1 - formation_idx
     if candles_ago > SNR_history:
@@ -369,11 +415,16 @@ def _find_fvg_formed_snr_long(
         "stop_loss": stop_loss,
         "sl_percent": round(sl_percent, 1),
         "candles_ago": candles_ago,
-        "formation_index": formation_idx
+        "formation_index": formation_idx,
     }
 
 
-def _find_fvg_kl_snr_short(df: pd.DataFrame, c1_idx: int, raid_index: int, snr_candles: int = 5) -> Optional[Dict[str, Any]]:
+def _find_fvg_kl_snr_short(
+    df: pd.DataFrame,
+    c1_idx: int,
+    raid_index: int,
+    snr_candles: int = 5,
+) -> Optional[Dict[str, Any]]:
     if _safe_int_index(c1_idx, len(df)) is None or _safe_int_index(raid_index, len(df)) is None:
         return None
 
@@ -415,12 +466,12 @@ def _find_fvg_kl_snr_short(df: pd.DataFrame, c1_idx: int, raid_index: int, snr_c
 
 
 def _find_fvg_formed_snr_short(
-    df: pd.DataFrame, 
-    kl_info: Dict[str, Any], 
-    raid_index: int, 
+    df: pd.DataFrame,
+    kl_info: Dict[str, Any],
+    raid_index: int,
     snr_candles: int = 5,
     sl_max: float = 5.0,
-    SNR_history: int = 10
+    SNR_history: int = 10,
 ) -> Optional[Dict[str, Any]]:
     if _safe_int_index(raid_index, len(df)) is None:
         return None
@@ -428,33 +479,31 @@ def _find_fvg_formed_snr_short(
     r_idx = int(raid_index)
     closes = df["close"].to_numpy()
     highs = df["high"].to_numpy()
-    
+
     kl_price = kl_info["level_price"]
     kl_right_idx = kl_info["right_index"]
-    
+
     end_idx = min(len(df), r_idx + snr_candles)
-    
+
     formation_idx = None
     for i in range(r_idx, end_idx + 1):
         if i >= len(df):
             break
-        # Для шорта формирование происходит, когда цена закрытия падает ниже KL цены
         if closes[i] < kl_price:
             formation_idx = i
             break
-            
+
     if formation_idx is None:
         return None
-        
+
     sub_highs = highs[kl_right_idx : formation_idx + 1]
     stop_loss = float(np.max(sub_highs))
-        
+
     entry = kl_price
     sl_percent = _calculate_sl_percent(entry, stop_loss, sl_max)
     if sl_percent is None:
         return None
 
-    # Проверка на инвалидацию: если цена поднялась выше stop_loss
     is_invalidated = False
     for idx in range(formation_idx + 1, len(df)):
         if highs[idx] > stop_loss:
@@ -462,7 +511,7 @@ def _find_fvg_formed_snr_short(
             break
 
     if is_invalidated:
-        return None  
+        return None
 
     candles_ago = len(df) - 1 - formation_idx
     if candles_ago > SNR_history:
@@ -473,5 +522,5 @@ def _find_fvg_formed_snr_short(
         "stop_loss": stop_loss,
         "sl_percent": round(sl_percent, 1),
         "candles_ago": candles_ago,
-        "formation_index": formation_idx
+        "formation_index": formation_idx,
     }
