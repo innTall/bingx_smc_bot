@@ -14,17 +14,35 @@ from exchange import fetch_bingx_ohlcv_async
 from fractals import Fractal, analyze_fractals_v3
 from fvg import detect_bearish_fvg_and_raids, detect_bullish_fvg_and_raids
 from notifier import (
-    format_fractal_raid_message,
-    format_kl_snr_message,
     format_single_symbol_report,
-    format_trading_levels_message,
     send_telegram_message,
 )
 from snr import _find_fvg_kl_snr_short, analyze_snr_data
-from snr_snapshot import build_snr_snapshot, save_snr_snapshot
+from snr_snapshot import build_multi_snr_snapshot, save_snr_snapshot
 from watchlist_loader import WatchlistStore
 
 logger = logging.getLogger(__name__)
+
+
+async def _send_error_alert(
+    session: aiohttp.ClientSession,
+    config: Mapping[str, Any],
+    context: str,
+    details: str,
+) -> None:
+    """Отправляет в Telegram короткое уведомление о нештатной ошибке."""
+    token = config.get("telegram_token", "")
+    chat_id = config.get("telegram_chat_id", "")
+    if not token or not chat_id:
+        return
+
+    text = f"<b>SMC Bot Alert</b>\n<b>Context:</b> {context}\n<b>Details:</b> {details}"
+    await send_telegram_message(
+        session=session,
+        token=token,
+        chat_id=chat_id,
+        text=text,
+    )
 
 
 async def process_symbol(
@@ -56,6 +74,7 @@ async def process_symbol(
                 "bullish_fvgs": [],
                 "bearish_fvgs": [],
                 "df": pd.DataFrame(),
+                "error": str(df_candles),
             }
             continue
 
@@ -83,9 +102,9 @@ async def process_symbol(
                     limit=fvg_history_limit,
                 )
 
-                # ТЕСТ ШАГ 1: Проверяем поиск ПОСЛЕДНЕГО KL SNR для Bearish FVG рейдов
+                # Проверка поиска последнего KL SNR для Bearish FVG рейдов
                 if bearish_fvgs:
-                    latest_raid = bearish_fvgs[0]  # Берем единственный самый свежий рейд
+                    latest_raid = bearish_fvgs[0]
                     raid_idx = latest_raid.get("break_idx")
                     c1_idx = latest_raid.get("c1_idx")
 
@@ -109,7 +128,7 @@ async def process_symbol(
                     bearish_raids=bearish_fvgs,
                 )
 
-            except (KeyError, TypeError, ValueError, OverflowError):
+            except (KeyError, TypeError, ValueError, OverflowError) as exc:
                 logger.exception(
                     "Unable to analyze candles for %s (%s)",
                     formatted_symbol,
@@ -122,6 +141,7 @@ async def process_symbol(
                     "bullish_fvgs": [],
                     "bearish_fvgs": [],
                     "df": df_candles,
+                    "error": str(exc),
                 }
                 continue
 
@@ -146,73 +166,15 @@ async def process_symbol(
     return tf_data_map
 
 
-def _export_snapshot_from_symbol_data(
-    symbol: str,
-    tf_map: Dict[str, Dict[str, Any]],
-    timeframes: List[str],
-    preferred_tf: Optional[str] = None,
-) -> Dict[str, Any]:
-    """Формирует и сохраняет snr_snapshot.json для одного символа."""
-    ordered_tfs: List[str] = []
-    if preferred_tf and preferred_tf in tf_map:
-        ordered_tfs.append(preferred_tf)
-    for tf in timeframes:
-        if tf in tf_map and tf not in ordered_tfs:
-            ordered_tfs.append(tf)
-
-    chosen_tf = ordered_tfs[0] if ordered_tfs else (preferred_tf or "1h")
-    chosen_snapshot: Optional[Dict[str, Any]] = None
-
-    for tf in ordered_tfs:
-        item = tf_map.get(tf) or {}
-        df = item.get("df")
-        snr_report = item.get("snr")
-        if not isinstance(df, pd.DataFrame) or df.empty or not isinstance(snr_report, dict):
-            continue
-
-        snap = build_snr_snapshot(
-            df=df,
-            snr_report=snr_report,
-            symbol=symbol,
-            timeframe=tf,
-            fractals=item.get("fractals"),
-            bullish_raids=item.get("bullish_fvgs"),
-            bearish_raids=item.get("bearish_fvgs"),
-        )
-        if chosen_snapshot is None:
-            chosen_snapshot = snap
-            chosen_tf = tf
-        if snap.get("selected"):
-            chosen_snapshot = snap
-            chosen_tf = tf
-            break
-
-    if chosen_snapshot is None:
-        chosen_snapshot = build_snr_snapshot(
-            df=pd.DataFrame(),
-            snr_report={},
-            symbol=symbol,
-            timeframe=chosen_tf,
-        )
-
-    saved_path = save_snr_snapshot(chosen_snapshot)
-    print(
-        f"[INFO] Snapshot saved to {saved_path} | symbol={symbol} | tf={chosen_tf} | selected={len(chosen_snapshot.get('selected', []))}"
-    )
-    return chosen_snapshot
-
-
 async def run_analysis_cycle(
     session: aiohttp.ClientSession,
     config: Mapping[str, Any],
     symbols: List[str],
-    send_telegram: bool = True,
-    export_snapshot: bool = False,
-    snapshot_symbol: Optional[str] = None,
-    snapshot_tf: Optional[str] = None,
-) -> None:
+    send_telegram: bool = False,
+    export_snapshot: bool = True,
+) -> Dict[str, Any]:
     timeframes = config.get("timeframes", ["1h", "4h", "1d"])
-    limit = config.get("limit", 25)
+    limit = config.get("limit", 100)
 
     print(f"\n[INFO] Starting analysis cycle for symbols: {symbols} | Timeframes: {timeframes}")
     start_time = time.time()
@@ -227,20 +189,45 @@ async def run_analysis_cycle(
         for sym, tf_map in zip(symbols, symbol_data_list)
     }
 
-    if export_snapshot and symbol_data_map:
-        target_sym = snapshot_symbol if snapshot_symbol in symbol_data_map else sorted(symbol_data_map.keys())[0]
-        _export_snapshot_from_symbol_data(
-            symbol=target_sym,
-            tf_map=symbol_data_map[target_sym],
-            timeframes=timeframes,
-            preferred_tf=snapshot_tf,
+    # Собираем ошибки анализа или загрузки по символам и таймфреймам
+    tf_errors: List[str] = []
+    for sym, tf_map in symbol_data_map.items():
+        for tf, info in tf_map.items():
+            if info.get("error"):
+                tf_errors.append(f"{sym} [{tf}]: {info['error']}")
+
+    snapshot_payload: Dict[str, Any] = {}
+    if export_snapshot:
+        try:
+            # Формируем снапшот на момент завершения анализа всех символов
+            snapshot_payload = build_multi_snr_snapshot(
+                symbol_data_map=symbol_data_map,
+                timeframes=timeframes,
+            )
+            saved_path = save_snr_snapshot(snapshot_payload)
+            total_pairs = sum(len(tfs) for tfs in snapshot_payload.get("snapshots", {}).values())
+            print(
+                f"[INFO] Multi-snapshot saved to {saved_path} | symbols={len(snapshot_payload.get('snapshots', {}))} | entries={total_pairs} | generated_at={snapshot_payload.get('generated_at')}"
+            )
+        except Exception as exc:
+            logger.exception("Failed to build or save multi SNR snapshot")
+            await _send_error_alert(
+                session=session,
+                config=config,
+                context="snapshot_export",
+                details=str(exc),
+            )
+
+    if tf_errors:
+        await _send_error_alert(
+            session=session,
+            config=config,
+            context="symbol_analysis",
+            details="; ".join(tf_errors[:5]),
         )
 
     if send_telegram:
-        # --- БЛОК: Безопасная отправка раздельных отчетов по символам через Producer-Consumer очередь ---
         queue = asyncio.Queue()
-
-        # Сначала собираем сообщения в очередь (Producer)
         for symbol in sorted(symbol_data_map.keys()):
             msg = format_single_symbol_report(symbol, symbol_data_map[symbol])
             if msg:
@@ -249,7 +236,6 @@ async def run_analysis_cycle(
         total_signals = queue.qsize()
         print(f"[INFO] Total symbol signals queued for Telegram: {total_signals}")
 
-        # Запускаем воркер (Consumer) с лимитом и паузой 3.5с
         if total_signals > 0:
             await telegram_worker(
                 session=session,
@@ -261,33 +247,44 @@ async def run_analysis_cycle(
 
     elapsed = time.time() - start_time
     print(f"[INFO] Analysis cycle finished in {elapsed:.2f} seconds.")
+    return snapshot_payload
 
 
 async def run_once(
     symbol: Optional[str] = None,
-    timeframe: Optional[str] = None,
     send_telegram: bool = False,
 ) -> None:
-    """Разовый ручной запуск анализа с экспортом snr_snapshot.json."""
+    """Разовый запуск одного цикла анализа и генерации общего словаря снапшотов."""
     current_config = load_settings()
     watchlist_store = WatchlistStore(
-        fallback_symbols=current_config.get("symbols", ["BTC-USDT"]),
+        fallback_symbols=current_config.get("symbols", []),
         logger=logger,
     )
     watchlist_store.refresh(force=True)
-
     active_symbols, _ = watchlist_store.refresh()
-    symbols_to_scan = [symbol] if symbol else active_symbols
 
     async with aiohttp.ClientSession() as session:
+        if symbol:
+            symbols_to_scan = [symbol]
+        elif active_symbols:
+            symbols_to_scan = active_symbols
+        else:
+            msg = f"No valid symbols in watchlist ({watchlist_store.path}) and no fallback configured."
+            logger.error(msg)
+            await _send_error_alert(
+                session=session,
+                config=current_config,
+                context="watchlist_empty",
+                details=msg,
+            )
+            return
+
         await run_analysis_cycle(
             session=session,
             config=current_config,
             symbols=symbols_to_scan,
             send_telegram=send_telegram,
             export_snapshot=True,
-            snapshot_symbol=symbol,
-            snapshot_tf=timeframe,
         )
 
 
@@ -298,14 +295,12 @@ async def telegram_worker(
     queue: asyncio.Queue,
     max_messages: int = 20,
 ):
-    """
-    Consumer: достает сообщения из очереди, отправляет с задержкой и ограничивает лимит до max_messages.
-    """
+    """Достаёт сообщения из очереди и отправляет в Telegram с паузой."""
     sent_count = 0
     while not queue.empty():
         if sent_count >= max_messages:
             logger.warning(
-                "[WARNING] Reached max telegram messages limit (%d) for this cycle. Skipping remaining.",
+                "Reached max telegram messages limit (%d) for this cycle. Skipping remaining.",
                 max_messages,
             )
             print(f"[INFO] Reached max telegram messages limit ({max_messages}).")
@@ -333,11 +328,12 @@ async def telegram_worker(
 
 
 async def scheduler_loop():
+    """Резервный часовой цикл (в основном используется разовый запуск --once)."""
     print("[INFO] Scheduler started. Bot will run every hour.")
 
     initial_config = load_settings()
     watchlist_store = WatchlistStore(
-        fallback_symbols=initial_config.get("symbols", ["BTC-USDT"]),
+        fallback_symbols=initial_config.get("symbols", []),
         logger=logger,
     )
     watchlist_store.refresh(force=True)
@@ -345,16 +341,24 @@ async def scheduler_loop():
     async with aiohttp.ClientSession() as session:
         while True:
             now = datetime.datetime.now()
-            if now.minute == 20:
+            if now.minute == 3:
                 current_config = load_settings()
-                if not watchlist_store.symbols and current_config.get("symbols"):
-                    watchlist_store = WatchlistStore(
-                        fallback_symbols=current_config["symbols"],
-                        logger=logger,
-                    )
-
                 active_symbols, _ = watchlist_store.refresh()
-                await run_analysis_cycle(session, current_config, active_symbols)
+                if active_symbols:
+                    await run_analysis_cycle(
+                        session=session,
+                        config=current_config,
+                        symbols=active_symbols,
+                        send_telegram=False,
+                        export_snapshot=True,
+                    )
+                else:
+                    await _send_error_alert(
+                        session=session,
+                        config=current_config,
+                        context="scheduler_empty_watchlist",
+                        details=f"No active symbols in {watchlist_store.path}",
+                    )
                 print("[INFO] Waiting for the next hour...")
                 await asyncio.sleep(60)
             else:
@@ -375,15 +379,9 @@ def _parse_args() -> argparse.Namespace:
         help="Target symbol for single scan, e.g. BTC-USDT",
     )
     parser.add_argument(
-        "--tf",
-        type=str,
-        default=None,
-        help="Preferred timeframe for snapshot, e.g. 1h",
-    )
-    parser.add_argument(
         "--send-tg",
         action="store_true",
-        help="Also send Telegram report during --once run",
+        help="Also send symbol reports to Telegram during --once run",
     )
     return parser.parse_args()
 
@@ -391,11 +389,10 @@ def _parse_args() -> argparse.Namespace:
 if __name__ == "__main__":
     args = _parse_args()
     try:
-        if args.once or args.symbol or args.tf:
+        if args.once or args.symbol:
             asyncio.run(
                 run_once(
                     symbol=args.symbol,
-                    timeframe=args.tf,
                     send_telegram=args.send_tg,
                 )
             )

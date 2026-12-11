@@ -12,6 +12,11 @@ from snr import _safe_int_index, to_closed_candle_index
 DEFAULT_SNAPSHOT_PATH = Path(__file__).resolve().parent / "snr_snapshot.json"
 
 
+def _now_utc_iso() -> str:
+    """Возвращает текущую метку времени в формате ISO-8601 (UTC)."""
+    return datetime.now(timezone.utc).isoformat()
+
+
 def _candle_ref(df: pd.DataFrame, idx: Any) -> Optional[Dict[str, Any]]:
     """Формирует привязку свечи по позиции в df, отрицательному индексу закрытой свечи и timestamp."""
     frame_len = len(df)
@@ -98,7 +103,7 @@ def _build_selected_entry(
     fractals: Optional[List[Fractal]] = None,
     raids: Optional[List[Dict[str, Any]]] = None,
 ) -> Optional[Dict[str, Any]]:
-    """Собирает один элемент списка selected для snr_snapshot.json."""
+    """Собирает один элемент списка selected для снапшота."""
     kl = signal.get("kl_snr") or {}
     kl_left = _candle_ref(df, kl.get("left_index"))
     kl_right = _candle_ref(df, kl.get("right_index"))
@@ -108,7 +113,7 @@ def _build_selected_entry(
         return None
 
     snr_color = "blue" if side == "long" else "red"
-    origin_color = "cyan" if side == "long" else "pink"
+    origin_color = "gray" if side == "long" else "yellow"
 
     origin_candle: Optional[Dict[str, Any]] = None
     if source_kind == "fractal":
@@ -173,10 +178,11 @@ def build_snr_snapshot(
     fractals: Optional[List[Fractal]] = None,
     bullish_raids: Optional[List[Dict[str, Any]]] = None,
     bearish_raids: Optional[List[Dict[str, Any]]] = None,
+    include_generated_at: bool = False,
 ) -> Dict[str, Any]:
     """
-    Формирует снапшот с самым свежим SNR (ближайшим к правому краю по наименьшему candles_ago).
-    При редком совпадении candles_ago сохраняет все совпавшие сигналы.
+    Формирует снапшот для одного символа и таймфрейма с самым свежим SNR
+    (ближайшим к правому краю по наименьшему candles_ago).
     """
     candidates: List[Dict[str, Any]] = []
 
@@ -208,12 +214,65 @@ def build_snr_snapshot(
         min_candles_ago = min(item["candles_ago"] for item in candidates)
         selected = [item for item in candidates if item["candles_ago"] == min_candles_ago]
 
+    payload: Dict[str, Any] = {}
+    if include_generated_at:
+        payload["generated_at"] = _now_utc_iso()
+    payload["symbol"] = symbol
+    payload["timeframe"] = timeframe
+    payload["unclosed_candle_excluded"] = True
+    payload["selected"] = selected
+    return payload
+
+
+def build_multi_snr_snapshot(
+    symbol_data_map: Dict[str, Dict[str, Dict[str, Any]]],
+    timeframes: List[str],
+    generated_at: Optional[str] = None,
+) -> Dict[str, Any]:
+    """
+    Собирает единый словарь снапшотов по всем символам и таймфреймам:
+    snapshots[symbol][timeframe] -> snapshot_entry.
+    Общая метка времени размещается на верхнем уровне файла.
+    """
+    ts_iso = generated_at or _now_utc_iso()
+    snapshots_by_symbol: Dict[str, Dict[str, Dict[str, Any]]] = {}
+
+    for raw_symbol in sorted(symbol_data_map.keys()):
+        # Нормализуем тикер под формат BASE-USDT
+        norm_symbol = raw_symbol.strip().upper().replace("/", "-")
+        tf_map = symbol_data_map.get(raw_symbol) or {}
+        tf_entries: Dict[str, Dict[str, Any]] = {}
+
+        for tf in timeframes:
+            item = tf_map.get(tf) or {}
+            df = item.get("df")
+            snr_report = item.get("snr")
+
+            if isinstance(df, pd.DataFrame) and not df.empty and isinstance(snr_report, dict):
+                tf_entries[tf] = build_snr_snapshot(
+                    df=df,
+                    snr_report=snr_report,
+                    symbol=norm_symbol,
+                    timeframe=tf,
+                    fractals=item.get("fractals"),
+                    bullish_raids=item.get("bullish_fvgs"),
+                    bearish_raids=item.get("bearish_fvgs"),
+                    include_generated_at=False,
+                )
+            else:
+                tf_entries[tf] = {
+                    "symbol": norm_symbol,
+                    "timeframe": tf,
+                    "unclosed_candle_excluded": True,
+                    "selected": [],
+                }
+
+        snapshots_by_symbol[norm_symbol] = tf_entries
+
     return {
-        "generated_at": datetime.now(timezone.utc).isoformat(),
-        "symbol": symbol,
-        "timeframe": timeframe,
+        "generated_at": ts_iso,
         "unclosed_candle_excluded": True,
-        "selected": selected,
+        "snapshots": snapshots_by_symbol,
     }
 
 

@@ -1,43 +1,2072 @@
 {
-  "generated_at": "2026-12-10T19:04:15.851919+00:00",
-  "symbol": "BTC-USDT",
-  "timeframe": "1h",
+  "generated_at": "2026-12-11T10:57:40.241770+00:00",
   "unclosed_candle_excluded": true,
-  "selected": [
-    {
-      "source_kind": "fvg",
-      "signal_type": "FVG Short",
-      "detail_type": "FF_bear",
-      "side": "short",
-      "candles_ago": 4,
-      "entry": 47602.8,
-      "stop_loss": 48797.3,
-      "sl_percent": 2.5,
-      "snr_candles": {
-        "color": "red",
-        "kl_left": {
-          "index": 13,
-          "closed_index": -11,
-          "timestamp": 1796889600000
-        },
-        "kl_right": {
-          "index": 14,
-          "closed_index": -10,
-          "timestamp": 1796893200000
-        },
-        "formation": {
-          "index": 20,
-          "closed_index": -4,
-          "timestamp": 1796914800000
-        }
+  "snapshots": {
+    "AAVE-USDT": {
+      "1h": {
+        "symbol": "AAVE-USDT",
+        "timeframe": "1h",
+        "unclosed_candle_excluded": true,
+        "selected": [
+          {
+            "source_kind": "fractal",
+            "signal_type": "FL",
+            "detail_type": "FL",
+            "side": "long",
+            "candles_ago": 0,
+            "entry": 88.59,
+            "stop_loss": 87.22,
+            "sl_percent": 1.5,
+            "snr_candles": {
+              "color": "blue",
+              "kl_left": {
+                "index": 20,
+                "closed_index": -4,
+                "timestamp": 1796968800000
+              },
+              "kl_right": {
+                "index": 21,
+                "closed_index": -3,
+                "timestamp": 1796972400000
+              },
+              "formation": {
+                "index": 24,
+                "closed_index": null,
+                "timestamp": 1796983200000
+              }
+            },
+            "origin_candle": {
+              "role": "fractal_pivot",
+              "color": "gray",
+              "index": 19,
+              "closed_index": -5,
+              "timestamp": 1796965200000
+            }
+          }
+        ]
       },
-      "origin_candle": {
-        "role": "fvg_c2",
-        "color": "pink",
-        "index": 12,
-        "closed_index": -12,
-        "timestamp": 1796886000000
+      "4h": {
+        "symbol": "AAVE-USDT",
+        "timeframe": "4h",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      },
+      "1d": {
+        "symbol": "AAVE-USDT",
+        "timeframe": "1d",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      }
+    },
+    "ADA-USDT": {
+      "1h": {
+        "symbol": "ADA-USDT",
+        "timeframe": "1h",
+        "unclosed_candle_excluded": true,
+        "selected": [
+          {
+            "source_kind": "fvg",
+            "signal_type": "FVG Long",
+            "detail_type": "FF_bull",
+            "side": "long",
+            "candles_ago": 1,
+            "entry": 0.1251,
+            "stop_loss": 0.1235,
+            "sl_percent": 1.3,
+            "snr_candles": {
+              "color": "blue",
+              "kl_left": {
+                "index": 20,
+                "closed_index": -4,
+                "timestamp": 1796968800000
+              },
+              "kl_right": {
+                "index": 21,
+                "closed_index": -3,
+                "timestamp": 1796972400000
+              },
+              "formation": {
+                "index": 23,
+                "closed_index": -1,
+                "timestamp": 1796979600000
+              }
+            },
+            "origin_candle": {
+              "role": "fvg_c2",
+              "color": "gray",
+              "index": 18,
+              "closed_index": -6,
+              "timestamp": 1796961600000
+            }
+          }
+        ]
+      },
+      "4h": {
+        "symbol": "ADA-USDT",
+        "timeframe": "4h",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      },
+      "1d": {
+        "symbol": "ADA-USDT",
+        "timeframe": "1d",
+        "unclosed_candle_excluded": true,
+        "selected": [
+          {
+            "source_kind": "fractal",
+            "signal_type": "FH",
+            "detail_type": "FH",
+            "side": "short",
+            "candles_ago": 1,
+            "entry": 0.1274,
+            "stop_loss": 0.1334,
+            "sl_percent": 4.7,
+            "snr_candles": {
+              "color": "red",
+              "kl_left": {
+                "index": 21,
+                "closed_index": -3,
+                "timestamp": 1796688000000
+              },
+              "kl_right": {
+                "index": 22,
+                "closed_index": -2,
+                "timestamp": 1796774400000
+              },
+              "formation": {
+                "index": 23,
+                "closed_index": -1,
+                "timestamp": 1796860800000
+              }
+            },
+            "origin_candle": {
+              "role": "fractal_pivot",
+              "color": "yellow",
+              "index": 20,
+              "closed_index": -4,
+              "timestamp": 1796601600000
+            }
+          }
+        ]
+      }
+    },
+    "ALGO-USDT": {
+      "1h": {
+        "symbol": "ALGO-USDT",
+        "timeframe": "1h",
+        "unclosed_candle_excluded": true,
+        "selected": [
+          {
+            "source_kind": "fractal",
+            "signal_type": "FH",
+            "detail_type": "FH",
+            "side": "short",
+            "candles_ago": 2,
+            "entry": 0.0992,
+            "stop_loss": 0.1017,
+            "sl_percent": 2.5,
+            "snr_candles": {
+              "color": "red",
+              "kl_left": {
+                "index": 20,
+                "closed_index": -4,
+                "timestamp": 1796968800000
+              },
+              "kl_right": {
+                "index": 21,
+                "closed_index": -3,
+                "timestamp": 1796972400000
+              },
+              "formation": {
+                "index": 22,
+                "closed_index": -2,
+                "timestamp": 1796976000000
+              }
+            },
+            "origin_candle": {
+              "role": "fractal_pivot",
+              "color": "yellow",
+              "index": 19,
+              "closed_index": -5,
+              "timestamp": 1796965200000
+            }
+          }
+        ]
+      },
+      "4h": {
+        "symbol": "ALGO-USDT",
+        "timeframe": "4h",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      },
+      "1d": {
+        "symbol": "ALGO-USDT",
+        "timeframe": "1d",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      }
+    },
+    "ATOM-USDT": {
+      "1h": {
+        "symbol": "ATOM-USDT",
+        "timeframe": "1h",
+        "unclosed_candle_excluded": true,
+        "selected": [
+          {
+            "source_kind": "fractal",
+            "signal_type": "FL",
+            "detail_type": "FL",
+            "side": "long",
+            "candles_ago": 0,
+            "entry": 0.997,
+            "stop_loss": 0.983,
+            "sl_percent": 1.4,
+            "snr_candles": {
+              "color": "blue",
+              "kl_left": {
+                "index": 18,
+                "closed_index": -6,
+                "timestamp": 1796961600000
+              },
+              "kl_right": {
+                "index": 19,
+                "closed_index": -5,
+                "timestamp": 1796965200000
+              },
+              "formation": {
+                "index": 24,
+                "closed_index": null,
+                "timestamp": 1796983200000
+              }
+            },
+            "origin_candle": {
+              "role": "fractal_pivot",
+              "color": "gray",
+              "index": 17,
+              "closed_index": -7,
+              "timestamp": 1796958000000
+            }
+          }
+        ]
+      },
+      "4h": {
+        "symbol": "ATOM-USDT",
+        "timeframe": "4h",
+        "unclosed_candle_excluded": true,
+        "selected": [
+          {
+            "source_kind": "fvg",
+            "signal_type": "FVG Short",
+            "detail_type": "IMB_bear",
+            "side": "short",
+            "candles_ago": 1,
+            "entry": 0.99,
+            "stop_loss": 1.004,
+            "sl_percent": 1.4,
+            "snr_candles": {
+              "color": "red",
+              "kl_left": {
+                "index": 21,
+                "closed_index": -3,
+                "timestamp": 1796932800000
+              },
+              "kl_right": {
+                "index": 22,
+                "closed_index": -2,
+                "timestamp": 1796947200000
+              },
+              "formation": {
+                "index": 23,
+                "closed_index": -1,
+                "timestamp": 1796961600000
+              }
+            },
+            "origin_candle": {
+              "role": "fvg_c2",
+              "color": "yellow",
+              "index": 21,
+              "closed_index": -3,
+              "timestamp": 1796932800000
+            }
+          }
+        ]
+      },
+      "1d": {
+        "symbol": "ATOM-USDT",
+        "timeframe": "1d",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      }
+    },
+    "AVAX-USDT": {
+      "1h": {
+        "symbol": "AVAX-USDT",
+        "timeframe": "1h",
+        "unclosed_candle_excluded": true,
+        "selected": [
+          {
+            "source_kind": "fractal",
+            "signal_type": "FL",
+            "detail_type": "FL",
+            "side": "long",
+            "candles_ago": 1,
+            "entry": 5.584,
+            "stop_loss": 5.521,
+            "sl_percent": 1.1,
+            "snr_candles": {
+              "color": "blue",
+              "kl_left": {
+                "index": 20,
+                "closed_index": -4,
+                "timestamp": 1796968800000
+              },
+              "kl_right": {
+                "index": 21,
+                "closed_index": -3,
+                "timestamp": 1796972400000
+              },
+              "formation": {
+                "index": 23,
+                "closed_index": -1,
+                "timestamp": 1796979600000
+              }
+            },
+            "origin_candle": {
+              "role": "fractal_pivot",
+              "color": "gray",
+              "index": 13,
+              "closed_index": -11,
+              "timestamp": 1796943600000
+            }
+          }
+        ]
+      },
+      "4h": {
+        "symbol": "AVAX-USDT",
+        "timeframe": "4h",
+        "unclosed_candle_excluded": true,
+        "selected": [
+          {
+            "source_kind": "fractal",
+            "signal_type": "FL",
+            "detail_type": "FL",
+            "side": "long",
+            "candles_ago": 0,
+            "entry": 5.617,
+            "stop_loss": 5.521,
+            "sl_percent": 1.7,
+            "snr_candles": {
+              "color": "blue",
+              "kl_left": {
+                "index": 22,
+                "closed_index": -2,
+                "timestamp": 1796947200000
+              },
+              "kl_right": {
+                "index": 23,
+                "closed_index": -1,
+                "timestamp": 1796961600000
+              },
+              "formation": {
+                "index": 24,
+                "closed_index": null,
+                "timestamp": 1796976000000
+              }
+            },
+            "origin_candle": {
+              "role": "fractal_pivot",
+              "color": "gray",
+              "index": 21,
+              "closed_index": -3,
+              "timestamp": 1796932800000
+            }
+          }
+        ]
+      },
+      "1d": {
+        "symbol": "AVAX-USDT",
+        "timeframe": "1d",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      }
+    },
+    "BCH-USDT": {
+      "1h": {
+        "symbol": "BCH-USDT",
+        "timeframe": "1h",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      },
+      "4h": {
+        "symbol": "BCH-USDT",
+        "timeframe": "4h",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      },
+      "1d": {
+        "symbol": "BCH-USDT",
+        "timeframe": "1d",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      }
+    },
+    "BNB-USDT": {
+      "1h": {
+        "symbol": "BNB-USDT",
+        "timeframe": "1h",
+        "unclosed_candle_excluded": true,
+        "selected": [
+          {
+            "source_kind": "fractal",
+            "signal_type": "FL",
+            "detail_type": "FL",
+            "side": "long",
+            "candles_ago": 1,
+            "entry": 442.0,
+            "stop_loss": 436.04,
+            "sl_percent": 1.3,
+            "snr_candles": {
+              "color": "blue",
+              "kl_left": {
+                "index": 18,
+                "closed_index": -6,
+                "timestamp": 1796961600000
+              },
+              "kl_right": {
+                "index": 19,
+                "closed_index": -5,
+                "timestamp": 1796965200000
+              },
+              "formation": {
+                "index": 23,
+                "closed_index": -1,
+                "timestamp": 1796979600000
+              }
+            },
+            "origin_candle": {
+              "role": "fractal_pivot",
+              "color": "gray",
+              "index": 13,
+              "closed_index": -11,
+              "timestamp": 1796943600000
+            }
+          }
+        ]
+      },
+      "4h": {
+        "symbol": "BNB-USDT",
+        "timeframe": "4h",
+        "unclosed_candle_excluded": true,
+        "selected": [
+          {
+            "source_kind": "fractal",
+            "signal_type": "FL",
+            "detail_type": "FL",
+            "side": "long",
+            "candles_ago": 0,
+            "entry": 440.62,
+            "stop_loss": 436.04,
+            "sl_percent": 1.0,
+            "snr_candles": {
+              "color": "blue",
+              "kl_left": {
+                "index": 22,
+                "closed_index": -2,
+                "timestamp": 1796947200000
+              },
+              "kl_right": {
+                "index": 23,
+                "closed_index": -1,
+                "timestamp": 1796961600000
+              },
+              "formation": {
+                "index": 24,
+                "closed_index": null,
+                "timestamp": 1796976000000
+              }
+            },
+            "origin_candle": {
+              "role": "fractal_pivot",
+              "color": "gray",
+              "index": 8,
+              "closed_index": -16,
+              "timestamp": 1796745600000
+            }
+          }
+        ]
+      },
+      "1d": {
+        "symbol": "BNB-USDT",
+        "timeframe": "1d",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      }
+    },
+    "BTC-USDT": {
+      "1h": {
+        "symbol": "BTC-USDT",
+        "timeframe": "1h",
+        "unclosed_candle_excluded": true,
+        "selected": [
+          {
+            "source_kind": "fractal",
+            "signal_type": "FL",
+            "detail_type": "FL",
+            "side": "long",
+            "candles_ago": 1,
+            "entry": 46823.7,
+            "stop_loss": 46175.2,
+            "sl_percent": 1.4,
+            "snr_candles": {
+              "color": "blue",
+              "kl_left": {
+                "index": 20,
+                "closed_index": -4,
+                "timestamp": 1796968800000
+              },
+              "kl_right": {
+                "index": 21,
+                "closed_index": -3,
+                "timestamp": 1796972400000
+              },
+              "formation": {
+                "index": 23,
+                "closed_index": -1,
+                "timestamp": 1796979600000
+              }
+            },
+            "origin_candle": {
+              "role": "fractal_pivot",
+              "color": "gray",
+              "index": 17,
+              "closed_index": -7,
+              "timestamp": 1796958000000
+            }
+          }
+        ]
+      },
+      "4h": {
+        "symbol": "BTC-USDT",
+        "timeframe": "4h",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      },
+      "1d": {
+        "symbol": "BTC-USDT",
+        "timeframe": "1d",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      }
+    },
+    "DASH-USDT": {
+      "1h": {
+        "symbol": "DASH-USDT",
+        "timeframe": "1h",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      },
+      "4h": {
+        "symbol": "DASH-USDT",
+        "timeframe": "4h",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      },
+      "1d": {
+        "symbol": "DASH-USDT",
+        "timeframe": "1d",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      }
+    },
+    "DOGE-USDT": {
+      "1h": {
+        "symbol": "DOGE-USDT",
+        "timeframe": "1h",
+        "unclosed_candle_excluded": true,
+        "selected": [
+          {
+            "source_kind": "fractal",
+            "signal_type": "FL",
+            "detail_type": "FL",
+            "side": "long",
+            "candles_ago": 1,
+            "entry": 0.04715,
+            "stop_loss": 0.0466,
+            "sl_percent": 1.2,
+            "snr_candles": {
+              "color": "blue",
+              "kl_left": {
+                "index": 20,
+                "closed_index": -4,
+                "timestamp": 1796968800000
+              },
+              "kl_right": {
+                "index": 21,
+                "closed_index": -3,
+                "timestamp": 1796972400000
+              },
+              "formation": {
+                "index": 23,
+                "closed_index": -1,
+                "timestamp": 1796979600000
+              }
+            },
+            "origin_candle": {
+              "role": "fractal_pivot",
+              "color": "gray",
+              "index": 13,
+              "closed_index": -11,
+              "timestamp": 1796943600000
+            }
+          }
+        ]
+      },
+      "4h": {
+        "symbol": "DOGE-USDT",
+        "timeframe": "4h",
+        "unclosed_candle_excluded": true,
+        "selected": [
+          {
+            "source_kind": "fractal",
+            "signal_type": "FL",
+            "detail_type": "FL",
+            "side": "long",
+            "candles_ago": 0,
+            "entry": 0.04725,
+            "stop_loss": 0.0466,
+            "sl_percent": 1.4,
+            "snr_candles": {
+              "color": "blue",
+              "kl_left": {
+                "index": 22,
+                "closed_index": -2,
+                "timestamp": 1796947200000
+              },
+              "kl_right": {
+                "index": 23,
+                "closed_index": -1,
+                "timestamp": 1796961600000
+              },
+              "formation": {
+                "index": 24,
+                "closed_index": null,
+                "timestamp": 1796976000000
+              }
+            },
+            "origin_candle": {
+              "role": "fractal_pivot",
+              "color": "gray",
+              "index": 21,
+              "closed_index": -3,
+              "timestamp": 1796932800000
+            }
+          }
+        ]
+      },
+      "1d": {
+        "symbol": "DOGE-USDT",
+        "timeframe": "1d",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      }
+    },
+    "DOT-USDT": {
+      "1h": {
+        "symbol": "DOT-USDT",
+        "timeframe": "1h",
+        "unclosed_candle_excluded": true,
+        "selected": [
+          {
+            "source_kind": "fractal",
+            "signal_type": "FL",
+            "detail_type": "FL",
+            "side": "long",
+            "candles_ago": 1,
+            "entry": 0.5348,
+            "stop_loss": 0.5256,
+            "sl_percent": 1.7,
+            "snr_candles": {
+              "color": "blue",
+              "kl_left": {
+                "index": 17,
+                "closed_index": -7,
+                "timestamp": 1796958000000
+              },
+              "kl_right": {
+                "index": 18,
+                "closed_index": -6,
+                "timestamp": 1796961600000
+              },
+              "formation": {
+                "index": 23,
+                "closed_index": -1,
+                "timestamp": 1796979600000
+              }
+            },
+            "origin_candle": {
+              "role": "fractal_pivot",
+              "color": "gray",
+              "index": 13,
+              "closed_index": -11,
+              "timestamp": 1796943600000
+            }
+          }
+        ]
+      },
+      "4h": {
+        "symbol": "DOT-USDT",
+        "timeframe": "4h",
+        "unclosed_candle_excluded": true,
+        "selected": [
+          {
+            "source_kind": "fractal",
+            "signal_type": "FL",
+            "detail_type": "FL",
+            "side": "long",
+            "candles_ago": 0,
+            "entry": 0.5348,
+            "stop_loss": 0.5256,
+            "sl_percent": 1.7,
+            "snr_candles": {
+              "color": "blue",
+              "kl_left": {
+                "index": 22,
+                "closed_index": -2,
+                "timestamp": 1796947200000
+              },
+              "kl_right": {
+                "index": 23,
+                "closed_index": -1,
+                "timestamp": 1796961600000
+              },
+              "formation": {
+                "index": 24,
+                "closed_index": null,
+                "timestamp": 1796976000000
+              }
+            },
+            "origin_candle": {
+              "role": "fractal_pivot",
+              "color": "gray",
+              "index": 21,
+              "closed_index": -3,
+              "timestamp": 1796932800000
+            }
+          }
+        ]
+      },
+      "1d": {
+        "symbol": "DOT-USDT",
+        "timeframe": "1d",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      }
+    },
+    "ETC-USDT": {
+      "1h": {
+        "symbol": "ETC-USDT",
+        "timeframe": "1h",
+        "unclosed_candle_excluded": true,
+        "selected": [
+          {
+            "source_kind": "fractal",
+            "signal_type": "FL",
+            "detail_type": "FL",
+            "side": "long",
+            "candles_ago": 0,
+            "entry": 4.523,
+            "stop_loss": 4.463,
+            "sl_percent": 1.3,
+            "snr_candles": {
+              "color": "blue",
+              "kl_left": {
+                "index": 17,
+                "closed_index": -7,
+                "timestamp": 1796958000000
+              },
+              "kl_right": {
+                "index": 18,
+                "closed_index": -6,
+                "timestamp": 1796961600000
+              },
+              "formation": {
+                "index": 24,
+                "closed_index": null,
+                "timestamp": 1796983200000
+              }
+            },
+            "origin_candle": {
+              "role": "fractal_pivot",
+              "color": "gray",
+              "index": 17,
+              "closed_index": -7,
+              "timestamp": 1796958000000
+            }
+          }
+        ]
+      },
+      "4h": {
+        "symbol": "ETC-USDT",
+        "timeframe": "4h",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      },
+      "1d": {
+        "symbol": "ETC-USDT",
+        "timeframe": "1d",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      }
+    },
+    "ETH-USDT": {
+      "1h": {
+        "symbol": "ETH-USDT",
+        "timeframe": "1h",
+        "unclosed_candle_excluded": true,
+        "selected": [
+          {
+            "source_kind": "fractal",
+            "signal_type": "FL",
+            "detail_type": "FL",
+            "side": "long",
+            "candles_ago": 1,
+            "entry": 1448.11,
+            "stop_loss": 1428.35,
+            "sl_percent": 1.4,
+            "snr_candles": {
+              "color": "blue",
+              "kl_left": {
+                "index": 20,
+                "closed_index": -4,
+                "timestamp": 1796968800000
+              },
+              "kl_right": {
+                "index": 21,
+                "closed_index": -3,
+                "timestamp": 1796972400000
+              },
+              "formation": {
+                "index": 23,
+                "closed_index": -1,
+                "timestamp": 1796979600000
+              }
+            },
+            "origin_candle": {
+              "role": "fractal_pivot",
+              "color": "gray",
+              "index": 13,
+              "closed_index": -11,
+              "timestamp": 1796943600000
+            }
+          }
+        ]
+      },
+      "4h": {
+        "symbol": "ETH-USDT",
+        "timeframe": "4h",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      },
+      "1d": {
+        "symbol": "ETH-USDT",
+        "timeframe": "1d",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      }
+    },
+    "FET-USDT": {
+      "1h": {
+        "symbol": "FET-USDT",
+        "timeframe": "1h",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      },
+      "4h": {
+        "symbol": "FET-USDT",
+        "timeframe": "4h",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      },
+      "1d": {
+        "symbol": "FET-USDT",
+        "timeframe": "1d",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      }
+    },
+    "FIL-USDT": {
+      "1h": {
+        "symbol": "FIL-USDT",
+        "timeframe": "1h",
+        "unclosed_candle_excluded": true,
+        "selected": [
+          {
+            "source_kind": "fractal",
+            "signal_type": "FL",
+            "detail_type": "FL",
+            "side": "long",
+            "candles_ago": 1,
+            "entry": 0.3842,
+            "stop_loss": 0.3759,
+            "sl_percent": 2.2,
+            "snr_candles": {
+              "color": "blue",
+              "kl_left": {
+                "index": 20,
+                "closed_index": -4,
+                "timestamp": 1796968800000
+              },
+              "kl_right": {
+                "index": 21,
+                "closed_index": -3,
+                "timestamp": 1796972400000
+              },
+              "formation": {
+                "index": 23,
+                "closed_index": -1,
+                "timestamp": 1796979600000
+              }
+            },
+            "origin_candle": {
+              "role": "fractal_pivot",
+              "color": "gray",
+              "index": 17,
+              "closed_index": -7,
+              "timestamp": 1796958000000
+            }
+          }
+        ]
+      },
+      "4h": {
+        "symbol": "FIL-USDT",
+        "timeframe": "4h",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      },
+      "1d": {
+        "symbol": "FIL-USDT",
+        "timeframe": "1d",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      }
+    },
+    "HYPE-USDT": {
+      "1h": {
+        "symbol": "HYPE-USDT",
+        "timeframe": "1h",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      },
+      "4h": {
+        "symbol": "HYPE-USDT",
+        "timeframe": "4h",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      },
+      "1d": {
+        "symbol": "HYPE-USDT",
+        "timeframe": "1d",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      }
+    },
+    "INJ-USDT": {
+      "1h": {
+        "symbol": "INJ-USDT",
+        "timeframe": "1h",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      },
+      "4h": {
+        "symbol": "INJ-USDT",
+        "timeframe": "4h",
+        "unclosed_candle_excluded": true,
+        "selected": [
+          {
+            "source_kind": "fractal",
+            "signal_type": "FH",
+            "detail_type": "FH",
+            "side": "short",
+            "candles_ago": 5,
+            "entry": 5.228,
+            "stop_loss": 5.333,
+            "sl_percent": 2.0,
+            "snr_candles": {
+              "color": "red",
+              "kl_left": {
+                "index": 16,
+                "closed_index": -8,
+                "timestamp": 1796860800000
+              },
+              "kl_right": {
+                "index": 17,
+                "closed_index": -7,
+                "timestamp": 1796875200000
+              },
+              "formation": {
+                "index": 19,
+                "closed_index": -5,
+                "timestamp": 1796904000000
+              }
+            },
+            "origin_candle": {
+              "role": "fractal_pivot",
+              "color": "yellow",
+              "index": 15,
+              "closed_index": -9,
+              "timestamp": 1796846400000
+            }
+          },
+          {
+            "source_kind": "fvg",
+            "signal_type": "FVG Short",
+            "detail_type": "FF_bear",
+            "side": "short",
+            "candles_ago": 5,
+            "entry": 5.142,
+            "stop_loss": 5.333,
+            "sl_percent": 3.7,
+            "snr_candles": {
+              "color": "red",
+              "kl_left": {
+                "index": 14,
+                "closed_index": -10,
+                "timestamp": 1796832000000
+              },
+              "kl_right": {
+                "index": 15,
+                "closed_index": -9,
+                "timestamp": 1796846400000
+              },
+              "formation": {
+                "index": 19,
+                "closed_index": -5,
+                "timestamp": 1796904000000
+              }
+            },
+            "origin_candle": {
+              "role": "fvg_c2",
+              "color": "yellow",
+              "index": 4,
+              "closed_index": -20,
+              "timestamp": 1796688000000
+            }
+          }
+        ]
+      },
+      "1d": {
+        "symbol": "INJ-USDT",
+        "timeframe": "1d",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      }
+    },
+    "JTO-USDT": {
+      "1h": {
+        "symbol": "JTO-USDT",
+        "timeframe": "1h",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      },
+      "4h": {
+        "symbol": "JTO-USDT",
+        "timeframe": "4h",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      },
+      "1d": {
+        "symbol": "JTO-USDT",
+        "timeframe": "1d",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      }
+    },
+    "JUP-USDT": {
+      "1h": {
+        "symbol": "JUP-USDT",
+        "timeframe": "1h",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      },
+      "4h": {
+        "symbol": "JUP-USDT",
+        "timeframe": "4h",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      },
+      "1d": {
+        "symbol": "JUP-USDT",
+        "timeframe": "1d",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      }
+    },
+    "LDO-USDT": {
+      "1h": {
+        "symbol": "LDO-USDT",
+        "timeframe": "1h",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      },
+      "4h": {
+        "symbol": "LDO-USDT",
+        "timeframe": "4h",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      },
+      "1d": {
+        "symbol": "LDO-USDT",
+        "timeframe": "1d",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      }
+    },
+    "LINK-USDT": {
+      "1h": {
+        "symbol": "LINK-USDT",
+        "timeframe": "1h",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      },
+      "4h": {
+        "symbol": "LINK-USDT",
+        "timeframe": "4h",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      },
+      "1d": {
+        "symbol": "LINK-USDT",
+        "timeframe": "1d",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      }
+    },
+    "LTC-USDT": {
+      "1h": {
+        "symbol": "LTC-USDT",
+        "timeframe": "1h",
+        "unclosed_candle_excluded": true,
+        "selected": [
+          {
+            "source_kind": "fractal",
+            "signal_type": "FL",
+            "detail_type": "FL",
+            "side": "long",
+            "candles_ago": 0,
+            "entry": 36.61,
+            "stop_loss": 36.04,
+            "sl_percent": 1.6,
+            "snr_candles": {
+              "color": "blue",
+              "kl_left": {
+                "index": 20,
+                "closed_index": -4,
+                "timestamp": 1796968800000
+              },
+              "kl_right": {
+                "index": 21,
+                "closed_index": -3,
+                "timestamp": 1796972400000
+              },
+              "formation": {
+                "index": 24,
+                "closed_index": null,
+                "timestamp": 1796983200000
+              }
+            },
+            "origin_candle": {
+              "role": "fractal_pivot",
+              "color": "gray",
+              "index": 19,
+              "closed_index": -5,
+              "timestamp": 1796965200000
+            }
+          }
+        ]
+      },
+      "4h": {
+        "symbol": "LTC-USDT",
+        "timeframe": "4h",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      },
+      "1d": {
+        "symbol": "LTC-USDT",
+        "timeframe": "1d",
+        "unclosed_candle_excluded": true,
+        "selected": [
+          {
+            "source_kind": "fvg",
+            "signal_type": "FVG Long",
+            "detail_type": "FF_bull",
+            "side": "long",
+            "candles_ago": 2,
+            "entry": 35.03,
+            "stop_loss": 34.28,
+            "sl_percent": 2.1,
+            "snr_candles": {
+              "color": "blue",
+              "kl_left": {
+                "index": 20,
+                "closed_index": -4,
+                "timestamp": 1796601600000
+              },
+              "kl_right": {
+                "index": 21,
+                "closed_index": -3,
+                "timestamp": 1796688000000
+              },
+              "formation": {
+                "index": 22,
+                "closed_index": -2,
+                "timestamp": 1796774400000
+              }
+            },
+            "origin_candle": {
+              "role": "fvg_c2",
+              "color": "gray",
+              "index": 20,
+              "closed_index": -4,
+              "timestamp": 1796601600000
+            }
+          }
+        ]
+      }
+    },
+    "NEAR-USDT": {
+      "1h": {
+        "symbol": "NEAR-USDT",
+        "timeframe": "1h",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      },
+      "4h": {
+        "symbol": "NEAR-USDT",
+        "timeframe": "4h",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      },
+      "1d": {
+        "symbol": "NEAR-USDT",
+        "timeframe": "1d",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      }
+    },
+    "POL-USDT": {
+      "1h": {
+        "symbol": "POL-USDT",
+        "timeframe": "1h",
+        "unclosed_candle_excluded": true,
+        "selected": [
+          {
+            "source_kind": "fractal",
+            "signal_type": "FL",
+            "detail_type": "FL",
+            "side": "long",
+            "candles_ago": 1,
+            "entry": 0.06111,
+            "stop_loss": 0.06039,
+            "sl_percent": 1.2,
+            "snr_candles": {
+              "color": "blue",
+              "kl_left": {
+                "index": 20,
+                "closed_index": -4,
+                "timestamp": 1796968800000
+              },
+              "kl_right": {
+                "index": 21,
+                "closed_index": -3,
+                "timestamp": 1796972400000
+              },
+              "formation": {
+                "index": 23,
+                "closed_index": -1,
+                "timestamp": 1796979600000
+              }
+            },
+            "origin_candle": {
+              "role": "fractal_pivot",
+              "color": "gray",
+              "index": 13,
+              "closed_index": -11,
+              "timestamp": 1796943600000
+            }
+          }
+        ]
+      },
+      "4h": {
+        "symbol": "POL-USDT",
+        "timeframe": "4h",
+        "unclosed_candle_excluded": true,
+        "selected": [
+          {
+            "source_kind": "fractal",
+            "signal_type": "FH",
+            "detail_type": "FH",
+            "side": "short",
+            "candles_ago": 5,
+            "entry": 0.06199,
+            "stop_loss": 0.06418,
+            "sl_percent": 3.5,
+            "snr_candles": {
+              "color": "red",
+              "kl_left": {
+                "index": 16,
+                "closed_index": -8,
+                "timestamp": 1796860800000
+              },
+              "kl_right": {
+                "index": 17,
+                "closed_index": -7,
+                "timestamp": 1796875200000
+              },
+              "formation": {
+                "index": 19,
+                "closed_index": -5,
+                "timestamp": 1796904000000
+              }
+            },
+            "origin_candle": {
+              "role": "fractal_pivot",
+              "color": "yellow",
+              "index": 14,
+              "closed_index": -10,
+              "timestamp": 1796832000000
+            }
+          }
+        ]
+      },
+      "1d": {
+        "symbol": "POL-USDT",
+        "timeframe": "1d",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      }
+    },
+    "SOL-USDT": {
+      "1h": {
+        "symbol": "SOL-USDT",
+        "timeframe": "1h",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      },
+      "4h": {
+        "symbol": "SOL-USDT",
+        "timeframe": "4h",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      },
+      "1d": {
+        "symbol": "SOL-USDT",
+        "timeframe": "1d",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      }
+    },
+    "SUI-USDT": {
+      "1h": {
+        "symbol": "SUI-USDT",
+        "timeframe": "1h",
+        "unclosed_candle_excluded": true,
+        "selected": [
+          {
+            "source_kind": "fractal",
+            "signal_type": "FL",
+            "detail_type": "FL",
+            "side": "long",
+            "candles_ago": 1,
+            "entry": 0.5719,
+            "stop_loss": 0.564,
+            "sl_percent": 1.4,
+            "snr_candles": {
+              "color": "blue",
+              "kl_left": {
+                "index": 20,
+                "closed_index": -4,
+                "timestamp": 1796968800000
+              },
+              "kl_right": {
+                "index": 21,
+                "closed_index": -3,
+                "timestamp": 1796972400000
+              },
+              "formation": {
+                "index": 23,
+                "closed_index": -1,
+                "timestamp": 1796979600000
+              }
+            },
+            "origin_candle": {
+              "role": "fractal_pivot",
+              "color": "gray",
+              "index": 13,
+              "closed_index": -11,
+              "timestamp": 1796943600000
+            }
+          }
+        ]
+      },
+      "4h": {
+        "symbol": "SUI-USDT",
+        "timeframe": "4h",
+        "unclosed_candle_excluded": true,
+        "selected": [
+          {
+            "source_kind": "fractal",
+            "signal_type": "FL",
+            "detail_type": "FL",
+            "side": "long",
+            "candles_ago": 0,
+            "entry": 0.5742,
+            "stop_loss": 0.564,
+            "sl_percent": 1.8,
+            "snr_candles": {
+              "color": "blue",
+              "kl_left": {
+                "index": 22,
+                "closed_index": -2,
+                "timestamp": 1796947200000
+              },
+              "kl_right": {
+                "index": 23,
+                "closed_index": -1,
+                "timestamp": 1796961600000
+              },
+              "formation": {
+                "index": 24,
+                "closed_index": null,
+                "timestamp": 1796976000000
+              }
+            },
+            "origin_candle": {
+              "role": "fractal_pivot",
+              "color": "gray",
+              "index": 21,
+              "closed_index": -3,
+              "timestamp": 1796932800000
+            }
+          }
+        ]
+      },
+      "1d": {
+        "symbol": "SUI-USDT",
+        "timeframe": "1d",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      }
+    },
+    "TAO-USDT": {
+      "1h": {
+        "symbol": "TAO-USDT",
+        "timeframe": "1h",
+        "unclosed_candle_excluded": true,
+        "selected": [
+          {
+            "source_kind": "fractal",
+            "signal_type": "FL",
+            "detail_type": "FL",
+            "side": "long",
+            "candles_ago": 1,
+            "entry": 143.93,
+            "stop_loss": 140.84,
+            "sl_percent": 2.1,
+            "snr_candles": {
+              "color": "blue",
+              "kl_left": {
+                "index": 17,
+                "closed_index": -7,
+                "timestamp": 1796958000000
+              },
+              "kl_right": {
+                "index": 18,
+                "closed_index": -6,
+                "timestamp": 1796961600000
+              },
+              "formation": {
+                "index": 23,
+                "closed_index": -1,
+                "timestamp": 1796979600000
+              }
+            },
+            "origin_candle": {
+              "role": "fractal_pivot",
+              "color": "gray",
+              "index": 17,
+              "closed_index": -7,
+              "timestamp": 1796958000000
+            }
+          }
+        ]
+      },
+      "4h": {
+        "symbol": "TAO-USDT",
+        "timeframe": "4h",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      },
+      "1d": {
+        "symbol": "TAO-USDT",
+        "timeframe": "1d",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      }
+    },
+    "UNI-USDT": {
+      "1h": {
+        "symbol": "UNI-USDT",
+        "timeframe": "1h",
+        "unclosed_candle_excluded": true,
+        "selected": [
+          {
+            "source_kind": "fractal",
+            "signal_type": "FL",
+            "detail_type": "FL",
+            "side": "long",
+            "candles_ago": 1,
+            "entry": 3.722,
+            "stop_loss": 3.648,
+            "sl_percent": 2.0,
+            "snr_candles": {
+              "color": "blue",
+              "kl_left": {
+                "index": 18,
+                "closed_index": -6,
+                "timestamp": 1796961600000
+              },
+              "kl_right": {
+                "index": 19,
+                "closed_index": -5,
+                "timestamp": 1796965200000
+              },
+              "formation": {
+                "index": 23,
+                "closed_index": -1,
+                "timestamp": 1796979600000
+              }
+            },
+            "origin_candle": {
+              "role": "fractal_pivot",
+              "color": "gray",
+              "index": 17,
+              "closed_index": -7,
+              "timestamp": 1796958000000
+            }
+          }
+        ]
+      },
+      "4h": {
+        "symbol": "UNI-USDT",
+        "timeframe": "4h",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      },
+      "1d": {
+        "symbol": "UNI-USDT",
+        "timeframe": "1d",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      }
+    },
+    "WIF-USDT": {
+      "1h": {
+        "symbol": "WIF-USDT",
+        "timeframe": "1h",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      },
+      "4h": {
+        "symbol": "WIF-USDT",
+        "timeframe": "4h",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      },
+      "1d": {
+        "symbol": "WIF-USDT",
+        "timeframe": "1d",
+        "unclosed_candle_excluded": true,
+        "selected": [
+          {
+            "source_kind": "fvg",
+            "signal_type": "FVG Short",
+            "detail_type": "IMB_bear",
+            "side": "short",
+            "candles_ago": 0,
+            "entry": 0.1157,
+            "stop_loss": 0.1211,
+            "sl_percent": 4.7,
+            "snr_candles": {
+              "color": "red",
+              "kl_left": {
+                "index": 22,
+                "closed_index": -2,
+                "timestamp": 1796774400000
+              },
+              "kl_right": {
+                "index": 23,
+                "closed_index": -1,
+                "timestamp": 1796860800000
+              },
+              "formation": {
+                "index": 24,
+                "closed_index": null,
+                "timestamp": 1796947200000
+              }
+            },
+            "origin_candle": {
+              "role": "fvg_c2",
+              "color": "yellow",
+              "index": 21,
+              "closed_index": -3,
+              "timestamp": 1796688000000
+            }
+          }
+        ]
+      }
+    },
+    "WLD-USDT": {
+      "1h": {
+        "symbol": "WLD-USDT",
+        "timeframe": "1h",
+        "unclosed_candle_excluded": true,
+        "selected": [
+          {
+            "source_kind": "fractal",
+            "signal_type": "FH",
+            "detail_type": "FH",
+            "side": "short",
+            "candles_ago": 3,
+            "entry": 0.1993,
+            "stop_loss": 0.2036,
+            "sl_percent": 2.2,
+            "snr_candles": {
+              "color": "red",
+              "kl_left": {
+                "index": 16,
+                "closed_index": -8,
+                "timestamp": 1796954400000
+              },
+              "kl_right": {
+                "index": 17,
+                "closed_index": -7,
+                "timestamp": 1796958000000
+              },
+              "formation": {
+                "index": 21,
+                "closed_index": -3,
+                "timestamp": 1796972400000
+              }
+            },
+            "origin_candle": {
+              "role": "fractal_pivot",
+              "color": "yellow",
+              "index": 15,
+              "closed_index": -9,
+              "timestamp": 1796950800000
+            }
+          },
+          {
+            "source_kind": "fvg",
+            "signal_type": "FVG Short",
+            "detail_type": "FF_bear",
+            "side": "short",
+            "candles_ago": 3,
+            "entry": 0.1993,
+            "stop_loss": 0.2036,
+            "sl_percent": 2.2,
+            "snr_candles": {
+              "color": "red",
+              "kl_left": {
+                "index": 16,
+                "closed_index": -8,
+                "timestamp": 1796954400000
+              },
+              "kl_right": {
+                "index": 17,
+                "closed_index": -7,
+                "timestamp": 1796958000000
+              },
+              "formation": {
+                "index": 21,
+                "closed_index": -3,
+                "timestamp": 1796972400000
+              }
+            },
+            "origin_candle": {
+              "role": "fvg_c2",
+              "color": "yellow",
+              "index": 16,
+              "closed_index": -8,
+              "timestamp": 1796954400000
+            }
+          }
+        ]
+      },
+      "4h": {
+        "symbol": "WLD-USDT",
+        "timeframe": "4h",
+        "unclosed_candle_excluded": true,
+        "selected": [
+          {
+            "source_kind": "fvg",
+            "signal_type": "FVG Short",
+            "detail_type": "IMB_bear",
+            "side": "short",
+            "candles_ago": 1,
+            "entry": 0.2001,
+            "stop_loss": 0.2036,
+            "sl_percent": 1.7,
+            "snr_candles": {
+              "color": "red",
+              "kl_left": {
+                "index": 21,
+                "closed_index": -3,
+                "timestamp": 1796932800000
+              },
+              "kl_right": {
+                "index": 22,
+                "closed_index": -2,
+                "timestamp": 1796947200000
+              },
+              "formation": {
+                "index": 23,
+                "closed_index": -1,
+                "timestamp": 1796961600000
+              }
+            },
+            "origin_candle": {
+              "role": "fvg_c2",
+              "color": "yellow",
+              "index": 21,
+              "closed_index": -3,
+              "timestamp": 1796932800000
+            }
+          }
+        ]
+      },
+      "1d": {
+        "symbol": "WLD-USDT",
+        "timeframe": "1d",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      }
+    },
+    "XLM-USDT": {
+      "1h": {
+        "symbol": "XLM-USDT",
+        "timeframe": "1h",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      },
+      "4h": {
+        "symbol": "XLM-USDT",
+        "timeframe": "4h",
+        "unclosed_candle_excluded": true,
+        "selected": [
+          {
+            "source_kind": "fractal",
+            "signal_type": "FL",
+            "detail_type": "FL",
+            "side": "long",
+            "candles_ago": 1,
+            "entry": 0.11898,
+            "stop_loss": 0.11631,
+            "sl_percent": 2.2,
+            "snr_candles": {
+              "color": "blue",
+              "kl_left": {
+                "index": 20,
+                "closed_index": -4,
+                "timestamp": 1796918400000
+              },
+              "kl_right": {
+                "index": 21,
+                "closed_index": -3,
+                "timestamp": 1796932800000
+              },
+              "formation": {
+                "index": 23,
+                "closed_index": -1,
+                "timestamp": 1796961600000
+              }
+            },
+            "origin_candle": {
+              "role": "fractal_pivot",
+              "color": "gray",
+              "index": 19,
+              "closed_index": -5,
+              "timestamp": 1796904000000
+            }
+          }
+        ]
+      },
+      "1d": {
+        "symbol": "XLM-USDT",
+        "timeframe": "1d",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      }
+    },
+    "XMR-USDT": {
+      "1h": {
+        "symbol": "XMR-USDT",
+        "timeframe": "1h",
+        "unclosed_candle_excluded": true,
+        "selected": [
+          {
+            "source_kind": "fractal",
+            "signal_type": "FH",
+            "detail_type": "FH",
+            "side": "short",
+            "candles_ago": 4,
+            "entry": 346.75,
+            "stop_loss": 351.9,
+            "sl_percent": 1.5,
+            "snr_candles": {
+              "color": "red",
+              "kl_left": {
+                "index": 17,
+                "closed_index": -7,
+                "timestamp": 1796958000000
+              },
+              "kl_right": {
+                "index": 18,
+                "closed_index": -6,
+                "timestamp": 1796961600000
+              },
+              "formation": {
+                "index": 20,
+                "closed_index": -4,
+                "timestamp": 1796968800000
+              }
+            },
+            "origin_candle": {
+              "role": "fractal_pivot",
+              "color": "yellow",
+              "index": 16,
+              "closed_index": -8,
+              "timestamp": 1796954400000
+            }
+          }
+        ]
+      },
+      "4h": {
+        "symbol": "XMR-USDT",
+        "timeframe": "4h",
+        "unclosed_candle_excluded": true,
+        "selected": [
+          {
+            "source_kind": "fvg",
+            "signal_type": "FVG Short",
+            "detail_type": "FF_bear",
+            "side": "short",
+            "candles_ago": 0,
+            "entry": 335.47,
+            "stop_loss": 351.9,
+            "sl_percent": 4.9,
+            "snr_candles": {
+              "color": "red",
+              "kl_left": {
+                "index": 19,
+                "closed_index": -5,
+                "timestamp": 1796904000000
+              },
+              "kl_right": {
+                "index": 20,
+                "closed_index": -4,
+                "timestamp": 1796918400000
+              },
+              "formation": {
+                "index": 24,
+                "closed_index": null,
+                "timestamp": 1796976000000
+              }
+            },
+            "origin_candle": {
+              "role": "fvg_c2",
+              "color": "yellow",
+              "index": 17,
+              "closed_index": -7,
+              "timestamp": 1796875200000
+            }
+          }
+        ]
+      },
+      "1d": {
+        "symbol": "XMR-USDT",
+        "timeframe": "1d",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      }
+    },
+    "XRP-USDT": {
+      "1h": {
+        "symbol": "XRP-USDT",
+        "timeframe": "1h",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      },
+      "4h": {
+        "symbol": "XRP-USDT",
+        "timeframe": "4h",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      },
+      "1d": {
+        "symbol": "XRP-USDT",
+        "timeframe": "1d",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      }
+    },
+    "ZEC-USDT": {
+      "1h": {
+        "symbol": "ZEC-USDT",
+        "timeframe": "1h",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      },
+      "4h": {
+        "symbol": "ZEC-USDT",
+        "timeframe": "4h",
+        "unclosed_candle_excluded": true,
+        "selected": [
+          {
+            "source_kind": "fvg",
+            "signal_type": "FVG Short",
+            "detail_type": "FF_bear",
+            "side": "short",
+            "candles_ago": 3,
+            "entry": 761.1,
+            "stop_loss": 777.42,
+            "sl_percent": 2.1,
+            "snr_candles": {
+              "color": "red",
+              "kl_left": {
+                "index": 19,
+                "closed_index": -5,
+                "timestamp": 1796904000000
+              },
+              "kl_right": {
+                "index": 20,
+                "closed_index": -4,
+                "timestamp": 1796918400000
+              },
+              "formation": {
+                "index": 21,
+                "closed_index": -3,
+                "timestamp": 1796932800000
+              }
+            },
+            "origin_candle": {
+              "role": "fvg_c2",
+              "color": "yellow",
+              "index": 19,
+              "closed_index": -5,
+              "timestamp": 1796904000000
+            }
+          }
+        ]
+      },
+      "1d": {
+        "symbol": "ZEC-USDT",
+        "timeframe": "1d",
+        "unclosed_candle_excluded": true,
+        "selected": []
+      }
+    },
+    "ZRO-USDT": {
+      "1h": {
+        "symbol": "ZRO-USDT",
+        "timeframe": "1h",
+        "unclosed_candle_excluded": true,
+        "selected": [
+          {
+            "source_kind": "fractal",
+            "signal_type": "FH",
+            "detail_type": "FH",
+            "side": "short",
+            "candles_ago": 5,
+            "entry": 0.6521,
+            "stop_loss": 0.6652,
+            "sl_percent": 2.0,
+            "snr_candles": {
+              "color": "red",
+              "kl_left": {
+                "index": 15,
+                "closed_index": -9,
+                "timestamp": 1796950800000
+              },
+              "kl_right": {
+                "index": 16,
+                "closed_index": -8,
+                "timestamp": 1796954400000
+              },
+              "formation": {
+                "index": 19,
+                "closed_index": -5,
+                "timestamp": 1796965200000
+              }
+            },
+            "origin_candle": {
+              "role": "fractal_pivot",
+              "color": "yellow",
+              "index": 15,
+              "closed_index": -9,
+              "timestamp": 1796950800000
+            }
+          }
+        ]
+      },
+      "4h": {
+        "symbol": "ZRO-USDT",
+        "timeframe": "4h",
+        "unclosed_candle_excluded": true,
+        "selected": [
+          {
+            "source_kind": "fractal",
+            "signal_type": "FH",
+            "detail_type": "FH",
+            "side": "short",
+            "candles_ago": 5,
+            "entry": 0.6878,
+            "stop_loss": 0.7217,
+            "sl_percent": 4.9,
+            "snr_candles": {
+              "color": "red",
+              "kl_left": {
+                "index": 16,
+                "closed_index": -8,
+                "timestamp": 1796860800000
+              },
+              "kl_right": {
+                "index": 17,
+                "closed_index": -7,
+                "timestamp": 1796875200000
+              },
+              "formation": {
+                "index": 19,
+                "closed_index": -5,
+                "timestamp": 1796904000000
+              }
+            },
+            "origin_candle": {
+              "role": "fractal_pivot",
+              "color": "yellow",
+              "index": 13,
+              "closed_index": -11,
+              "timestamp": 1796817600000
+            }
+          }
+        ]
+      },
+      "1d": {
+        "symbol": "ZRO-USDT",
+        "timeframe": "1d",
+        "unclosed_candle_excluded": true,
+        "selected": []
       }
     }
-  ]
+  }
 }
