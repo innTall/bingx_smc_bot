@@ -1,8 +1,8 @@
 # snr.py
 from numbers import Integral
 from typing import Any, Dict, List, Optional
-import pandas as pd
 import numpy as np
+import pandas as pd
 
 from fractals import Fractal, analyze_fractals_v3
 
@@ -142,12 +142,15 @@ def _find_formed_snr(
     kl_price = kl_info["level_price"]
     kl_right_idx = kl_info["right_index"]
 
-    end_idx = min(len(df), raid_index + snr_candles)
+    # Исключаем последнюю незакрытую свечу (индекс len(df) - 1)
+    last_closed_idx = len(df) - 2
+    if last_closed_idx < 0:
+        return None
+
+    end_idx = min(last_closed_idx, raid_index + snr_candles)
 
     formation_idx = None
     for i in range(raid_index, end_idx + 1):
-        if i >= len(df):
-            break
         c = closes[i]
 
         if f_type == "FH" and c < kl_price:
@@ -376,12 +379,15 @@ def _find_fvg_formed_snr_long(
     kl_price = kl_info["level_price"]
     kl_right_idx = kl_info["right_index"]
 
-    end_idx = min(len(df), raid_index + snr_candles)
+    # Исключаем последнюю незакрытую свечу (индекс len(df) - 1)
+    last_closed_idx = len(df) - 2
+    if last_closed_idx < 0:
+        return None
+
+    end_idx = min(last_closed_idx, raid_index + snr_candles)
 
     formation_idx = None
     for i in range(raid_index, end_idx + 1):
-        if i >= len(df):
-            break
         if closes[i] > kl_price:
             formation_idx = i
             break
@@ -397,8 +403,9 @@ def _find_fvg_formed_snr_long(
     if sl_percent is None:
         return None
 
+    # Проверяем инвалидацию только по закрытым свечам после формирования
     is_invalidated = False
-    for idx in range(formation_idx + 1, len(df)):
+    for idx in range(formation_idx + 1, last_closed_idx + 1):
         if lows[idx] < stop_loss:
             is_invalidated = True
             break
@@ -483,12 +490,15 @@ def _find_fvg_formed_snr_short(
     kl_price = kl_info["level_price"]
     kl_right_idx = kl_info["right_index"]
 
-    end_idx = min(len(df), r_idx + snr_candles)
+    # Исключаем последнюю незакрытую свечу (индекс len(df) - 1)
+    last_closed_idx = len(df) - 2
+    if last_closed_idx < 0:
+        return None
+
+    end_idx = min(last_closed_idx, r_idx + snr_candles)
 
     formation_idx = None
     for i in range(r_idx, end_idx + 1):
-        if i >= len(df):
-            break
         if closes[i] < kl_price:
             formation_idx = i
             break
@@ -504,8 +514,9 @@ def _find_fvg_formed_snr_short(
     if sl_percent is None:
         return None
 
+    # Проверяем инвалидацию только по закрытым свечам после формирования
     is_invalidated = False
-    for idx in range(formation_idx + 1, len(df)):
+    for idx in range(formation_idx + 1, last_closed_idx + 1):
         if highs[idx] > stop_loss:
             is_invalidated = True
             break
