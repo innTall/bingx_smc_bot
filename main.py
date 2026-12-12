@@ -23,6 +23,14 @@ from watchlist_loader import WatchlistStore
 
 logger = logging.getLogger(__name__)
 
+BINGX_MAX_CONCURRENT_REQUESTS = 6
+
+
+def _build_client_session() -> aiohttp.ClientSession:
+    """Создаёт aiohttp-сессию с ограниченным пулом соединений под лимит запросов к бирже."""
+    connector = aiohttp.TCPConnector(limit=BINGX_MAX_CONCURRENT_REQUESTS)
+    return aiohttp.ClientSession(connector=connector)
+
 
 async def _send_error_alert(
     session: aiohttp.ClientSession,
@@ -51,10 +59,20 @@ async def process_symbol(
     timeframes: List[str],
     limit: int,
     config: Mapping[str, Any],
+    bingx_semaphore: Optional[asyncio.Semaphore] = None,
 ) -> Dict[str, Dict[str, Any]]:
     tf_data_map = {}
 
-    tasks = [fetch_bingx_ohlcv_async(session, formatted_symbol, tf, limit) for tf in timeframes]
+    tasks = [
+        fetch_bingx_ohlcv_async(
+            session,
+            formatted_symbol,
+            tf,
+            limit,
+            semaphore=bingx_semaphore,
+        )
+        for tf in timeframes
+    ]
     results = await asyncio.gather(*tasks, return_exceptions=True)
 
     fvg_history_limit = config.get("limit", 25)
@@ -175,12 +193,21 @@ async def run_analysis_cycle(
 ) -> Dict[str, Any]:
     timeframes = config.get("timeframes", ["1h", "4h", "1d"])
     limit = config.get("limit", 100)
+    bingx_semaphore = asyncio.Semaphore(BINGX_MAX_CONCURRENT_REQUESTS)
 
     print(f"\n[INFO] Starting analysis cycle for symbols: {symbols} | Timeframes: {timeframes}")
     start_time = time.time()
 
     symbol_tasks: List[Coroutine[Any, Any, Dict[str, Dict[str, Any]]]] = [
-        process_symbol(session, sym, timeframes, limit, config) for sym in symbols
+        process_symbol(
+            session,
+            sym,
+            timeframes,
+            limit,
+            config,
+            bingx_semaphore=bingx_semaphore,
+        )
+        for sym in symbols
     ]
     symbol_data_list = await asyncio.gather(*symbol_tasks)
 
@@ -263,7 +290,7 @@ async def run_once(
     watchlist_store.refresh(force=True)
     active_symbols, _ = watchlist_store.refresh()
 
-    async with aiohttp.ClientSession() as session:
+    async with _build_client_session() as session:
         if symbol:
             symbols_to_scan = [symbol]
         elif active_symbols:
@@ -338,7 +365,7 @@ async def scheduler_loop():
     )
     watchlist_store.refresh(force=True)
 
-    async with aiohttp.ClientSession() as session:
+    async with _build_client_session() as session:
         while True:
             now = datetime.datetime.now()
             if now.minute == 3:
