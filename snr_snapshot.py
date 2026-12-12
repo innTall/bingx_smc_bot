@@ -1,6 +1,8 @@
 # snr_snapshot.py
 from datetime import datetime, timezone
 import json
+import os
+import tempfile
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -277,9 +279,32 @@ def build_multi_snr_snapshot(
 
 
 def save_snr_snapshot(snapshot: Dict[str, Any], output_path: Path = DEFAULT_SNAPSHOT_PATH) -> Path:
-    """Сохраняет снапшот в JSON-файл в кодировке UTF-8."""
+    """Атомарно сохраняет снапшот в JSON-файл в кодировке UTF-8 через временный файл."""
     target = Path(output_path)
     target.parent.mkdir(parents=True, exist_ok=True)
-    with target.open("w", encoding="utf-8") as fh:
-        json.dump(snapshot, fh, ensure_ascii=False, indent=2)
-    return target
+    tmp_path: Optional[str] = None
+
+    try:
+        # Создаём временный файл в той же директории, чтобы os.replace работал без переноса между разделами
+        with tempfile.NamedTemporaryFile(
+            mode="w",
+            encoding="utf-8",
+            dir=target.parent,
+            prefix=f".{target.name}.",
+            suffix=".tmp",
+            delete=False,
+        ) as fh:
+            tmp_path = fh.name
+            json.dump(snapshot, fh, ensure_ascii=False, indent=2)
+            fh.flush()
+            os.fsync(fh.fileno())
+
+        os.replace(tmp_path, target)
+        return target
+    except Exception:
+        if tmp_path is not None:
+            try:
+                os.unlink(tmp_path)
+            except OSError:
+                pass
+        raise

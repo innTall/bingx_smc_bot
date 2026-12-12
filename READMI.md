@@ -1,5 +1,6 @@
 & "C:\Users\srana\bingx_smc_bot\scripts\run-bot.ps1"
 & "C:\Users\srana\bingx_smc_bot\scripts\stop-bot.ps1"
+& "C:\Users\srana\bingx_smc_bot\scripts\run-bot-once-auto-exit.ps1"
 
 # BingX SMC Bot
 
