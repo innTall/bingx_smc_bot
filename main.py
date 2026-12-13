@@ -17,7 +17,7 @@ from notifier import (
     format_single_symbol_report,
     send_telegram_message,
 )
-from snr import _find_fvg_kl_snr_short, analyze_snr_data
+from snr import analyze_snr_data
 from snr_snapshot import build_multi_snr_snapshot, save_snr_snapshot
 from watchlist_loader import WatchlistStore
 
@@ -120,21 +120,7 @@ async def process_symbol(
                     limit=fvg_history_limit,
                 )
 
-                # Проверка поиска последнего KL SNR для Bearish FVG рейдов
-                if bearish_fvgs:
-                    latest_raid = bearish_fvgs[0]
-                    raid_idx = latest_raid.get("break_idx")
-                    c1_idx = latest_raid.get("c1_idx")
-
-                    if raid_idx is not None and c1_idx is not None:
-                        _find_fvg_kl_snr_short(
-                            df=df_candles,
-                            c1_idx=int(c1_idx),
-                            raid_index=int(raid_idx),
-                            snr_candles=config.get("SNR_candles", 10),
-                        )
-
-                # 3. Анализ SNR
+                # 3. Анализ SNR (включая поиск KL SNR и уровней по FH/FL и FVG рейдам)
                 snr_report = analyze_snr_data(
                     df_candles,
                     symbol=formatted_symbol,

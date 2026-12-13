@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T19:35:26.060430+00:00",
+  "generated_at": "2026-12-13T04:16:03.100887+00:00",
   "unclosed_candle_excluded": true,
   "snapshots": {
     "AAVE-USDT": {
@@ -9,38 +9,38 @@
         "unclosed_candle_excluded": true,
         "selected": [
           {
-            "source_kind": "fvg",
-            "signal_type": "FVG Long",
-            "detail_type": "IMB_bull",
-            "side": "long",
+            "source_kind": "fractal",
+            "signal_type": "FH",
+            "detail_type": "FH",
+            "side": "short",
             "candles_ago": 5,
-            "entry": 87.85,
-            "stop_loss": 87.14,
-            "sl_percent": 0.8,
+            "entry": 89.46,
+            "stop_loss": 92.25,
+            "sl_percent": 3.1,
             "snr_candles": {
-              "color": "blue",
+              "color": "red",
               "kl_left": {
                 "index": 16,
                 "closed_index": -8,
-                "timestamp": 1797073200000
+                "timestamp": 1797105600000
               },
               "kl_right": {
                 "index": 17,
                 "closed_index": -7,
-                "timestamp": 1797076800000
+                "timestamp": 1797109200000
               },
               "formation": {
                 "index": 19,
                 "closed_index": -5,
-                "timestamp": 1797084000000
+                "timestamp": 1797116400000
               }
             },
             "origin_candle": {
-              "role": "fvg_c2",
-              "color": "gray",
+              "role": "fractal_pivot",
+              "color": "yellow",
               "index": 15,
               "closed_index": -9,
-              "timestamp": 1797069600000
+              "timestamp": 1797102000000
             }
           }
         ]
@@ -49,7 +49,43 @@
         "symbol": "AAVE-USDT",
         "timeframe": "4h",
         "unclosed_candle_excluded": true,
-        "selected": []
+        "selected": [
+          {
+            "source_kind": "fractal",
+            "signal_type": "FL",
+            "detail_type": "FL",
+            "side": "long",
+            "candles_ago": 3,
+            "entry": 89.29,
+            "stop_loss": 86.29,
+            "sl_percent": 3.4,
+            "snr_candles": {
+              "color": "blue",
+              "kl_left": {
+                "index": 13,
+                "closed_index": -11,
+                "timestamp": 1796976000000
+              },
+              "kl_right": {
+                "index": 14,
+                "closed_index": -10,
+                "timestamp": 1796990400000
+              },
+              "formation": {
+                "index": 21,
+                "closed_index": -3,
+                "timestamp": 1797091200000
+              }
+            },
+            "origin_candle": {
+              "role": "fractal_pivot",
+              "color": "gray",
+              "index": 13,
+              "closed_index": -11,
+              "timestamp": 1796976000000
+            }
+          }
+        ]
       },
       "1d": {
         "symbol": "AAVE-USDT",
@@ -65,38 +101,38 @@
         "unclosed_candle_excluded": true,
         "selected": [
           {
-            "source_kind": "fractal",
-            "signal_type": "FH",
-            "detail_type": "FH",
+            "source_kind": "fvg",
+            "signal_type": "FVG Short",
+            "detail_type": "FF_bear",
             "side": "short",
-            "candles_ago": 2,
-            "entry": 0.1251,
-            "stop_loss": 0.1262,
-            "sl_percent": 0.9,
+            "candles_ago": 5,
+            "entry": 0.1238,
+            "stop_loss": 0.1251,
+            "sl_percent": 1.1,
             "snr_candles": {
               "color": "red",
               "kl_left": {
-                "index": 18,
-                "closed_index": -6,
-                "timestamp": 1797080400000
+                "index": 14,
+                "closed_index": -10,
+                "timestamp": 1797098400000
               },
               "kl_right": {
-                "index": 19,
-                "closed_index": -5,
-                "timestamp": 1797084000000
+                "index": 15,
+                "closed_index": -9,
+                "timestamp": 1797102000000
               },
               "formation": {
-                "index": 22,
-                "closed_index": -2,
-                "timestamp": 1797094800000
+                "index": 19,
+                "closed_index": -5,
+                "timestamp": 1797116400000
               }
             },
             "origin_candle": {
-              "role": "fractal_pivot",
+              "role": "fvg_c2",
               "color": "yellow",
-              "index": 16,
-              "closed_index": -8,
-              "timestamp": 1797073200000
+              "index": 13,
+              "closed_index": -11,
+              "timestamp": 1797094800000
             }
           }
         ]
@@ -105,7 +141,43 @@
         "symbol": "ADA-USDT",
         "timeframe": "4h",
         "unclosed_candle_excluded": true,
-        "selected": []
+        "selected": [
+          {
+            "source_kind": "fractal",
+            "signal_type": "FH",
+            "detail_type": "FH",
+            "side": "short",
+            "candles_ago": 3,
+            "entry": 0.1245,
+            "stop_loss": 0.1266,
+            "sl_percent": 1.7,
+            "snr_candles": {
+              "color": "red",
+              "kl_left": {
+                "index": 14,
+                "closed_index": -10,
+                "timestamp": 1796990400000
+              },
+              "kl_right": {
+                "index": 15,
+                "closed_index": -9,
+                "timestamp": 1797004800000
+              },
+              "formation": {
+                "index": 21,
+                "closed_index": -3,
+                "timestamp": 1797091200000
+              }
+            },
+            "origin_candle": {
+              "role": "fractal_pivot",
+              "color": "yellow",
+              "index": 13,
+              "closed_index": -11,
+              "timestamp": 1796976000000
+            }
+          }
+        ]
       },
       "1d": {
         "symbol": "ADA-USDT",
@@ -117,33 +189,33 @@
             "signal_type": "FH",
             "detail_type": "FH",
             "side": "short",
-            "candles_ago": 2,
+            "candles_ago": 3,
             "entry": 0.1274,
             "stop_loss": 0.1334,
             "sl_percent": 4.7,
             "snr_candles": {
               "color": "red",
               "kl_left": {
-                "index": 20,
-                "closed_index": -4,
+                "index": 19,
+                "closed_index": -5,
                 "timestamp": 1796688000000
               },
               "kl_right": {
-                "index": 21,
-                "closed_index": -3,
+                "index": 20,
+                "closed_index": -4,
                 "timestamp": 1796774400000
               },
               "formation": {
-                "index": 22,
-                "closed_index": -2,
+                "index": 21,
+                "closed_index": -3,
                 "timestamp": 1796860800000
               }
             },
             "origin_candle": {
               "role": "fractal_pivot",
               "color": "yellow",
-              "index": 19,
-              "closed_index": -5,
+              "index": 18,
+              "closed_index": -6,
               "timestamp": 1796601600000
             }
           }
@@ -161,26 +233,26 @@
             "signal_type": "FVG Short",
             "detail_type": "IMB_bear",
             "side": "short",
-            "candles_ago": 2,
-            "entry": 0.09702,
-            "stop_loss": 0.09769,
-            "sl_percent": 0.7,
+            "candles_ago": 4,
+            "entry": 0.09245,
+            "stop_loss": 0.0929,
+            "sl_percent": 0.5,
             "snr_candles": {
               "color": "red",
               "kl_left": {
-                "index": 20,
-                "closed_index": -4,
-                "timestamp": 1797087600000
+                "index": 18,
+                "closed_index": -6,
+                "timestamp": 1797112800000
               },
               "kl_right": {
-                "index": 21,
-                "closed_index": -3,
-                "timestamp": 1797091200000
+                "index": 19,
+                "closed_index": -5,
+                "timestamp": 1797116400000
               },
               "formation": {
-                "index": 22,
-                "closed_index": -2,
-                "timestamp": 1797094800000
+                "index": 20,
+                "closed_index": -4,
+                "timestamp": 1797120000000
               }
             },
             "origin_candle": {
@@ -188,7 +260,7 @@
               "color": "yellow",
               "index": 18,
               "closed_index": -6,
-              "timestamp": 1797080400000
+              "timestamp": 1797112800000
             }
           }
         ]
@@ -223,33 +295,33 @@
             "signal_type": "FL",
             "detail_type": "FL",
             "side": "long",
-            "candles_ago": 1,
+            "candles_ago": 4,
             "entry": 1.005,
             "stop_loss": 0.981,
             "sl_percent": 2.4,
             "snr_candles": {
               "color": "blue",
               "kl_left": {
-                "index": 20,
-                "closed_index": -4,
+                "index": 17,
+                "closed_index": -7,
                 "timestamp": 1797033600000
               },
               "kl_right": {
-                "index": 21,
-                "closed_index": -3,
+                "index": 18,
+                "closed_index": -6,
                 "timestamp": 1797048000000
               },
               "formation": {
-                "index": 23,
-                "closed_index": -1,
+                "index": 20,
+                "closed_index": -4,
                 "timestamp": 1797076800000
               }
             },
             "origin_candle": {
               "role": "fractal_pivot",
               "color": "gray",
-              "index": 15,
-              "closed_index": -9,
+              "index": 12,
+              "closed_index": -12,
               "timestamp": 1796961600000
             }
           }
@@ -270,37 +342,37 @@
         "selected": [
           {
             "source_kind": "fractal",
-            "signal_type": "FH",
-            "detail_type": "FH",
-            "side": "short",
+            "signal_type": "FL",
+            "detail_type": "FL",
+            "side": "long",
             "candles_ago": 3,
-            "entry": 5.791,
-            "stop_loss": 5.838,
-            "sl_percent": 0.8,
+            "entry": 5.747,
+            "stop_loss": 5.689,
+            "sl_percent": 1.0,
             "snr_candles": {
-              "color": "red",
+              "color": "blue",
               "kl_left": {
                 "index": 18,
                 "closed_index": -6,
-                "timestamp": 1797080400000
+                "timestamp": 1797112800000
               },
               "kl_right": {
                 "index": 19,
                 "closed_index": -5,
-                "timestamp": 1797084000000
+                "timestamp": 1797116400000
               },
               "formation": {
                 "index": 21,
                 "closed_index": -3,
-                "timestamp": 1797091200000
+                "timestamp": 1797123600000
               }
             },
             "origin_candle": {
               "role": "fractal_pivot",
-              "color": "yellow",
-              "index": 16,
-              "closed_index": -8,
-              "timestamp": 1797073200000
+              "color": "gray",
+              "index": 15,
+              "closed_index": -9,
+              "timestamp": 1797102000000
             }
           }
         ]
@@ -323,43 +395,7 @@
         "symbol": "BCH-USDT",
         "timeframe": "1h",
         "unclosed_candle_excluded": true,
-        "selected": [
-          {
-            "source_kind": "fractal",
-            "signal_type": "FL",
-            "detail_type": "FL",
-            "side": "long",
-            "candles_ago": 4,
-            "entry": 185.58,
-            "stop_loss": 184.19,
-            "sl_percent": 0.7,
-            "snr_candles": {
-              "color": "blue",
-              "kl_left": {
-                "index": 17,
-                "closed_index": -7,
-                "timestamp": 1797076800000
-              },
-              "kl_right": {
-                "index": 18,
-                "closed_index": -6,
-                "timestamp": 1797080400000
-              },
-              "formation": {
-                "index": 20,
-                "closed_index": -4,
-                "timestamp": 1797087600000
-              }
-            },
-            "origin_candle": {
-              "role": "fractal_pivot",
-              "color": "gray",
-              "index": 14,
-              "closed_index": -10,
-              "timestamp": 1797066000000
-            }
-          }
-        ]
+        "selected": []
       },
       "4h": {
         "symbol": "BCH-USDT",
@@ -382,37 +418,72 @@
         "selected": [
           {
             "source_kind": "fractal",
-            "signal_type": "FH",
-            "detail_type": "FH",
-            "side": "short",
-            "candles_ago": 1,
-            "entry": 450.44,
-            "stop_loss": 453.42,
-            "sl_percent": 0.7,
+            "signal_type": "FL",
+            "detail_type": "FL",
+            "side": "long",
+            "candles_ago": 3,
+            "entry": 451.91,
+            "stop_loss": 447.74,
+            "sl_percent": 0.9,
             "snr_candles": {
-              "color": "red",
+              "color": "blue",
               "kl_left": {
-                "index": 18,
-                "closed_index": -6,
-                "timestamp": 1797080400000
+                "index": 17,
+                "closed_index": -7,
+                "timestamp": 1797109200000
               },
               "kl_right": {
-                "index": 19,
-                "closed_index": -5,
-                "timestamp": 1797084000000
+                "index": 18,
+                "closed_index": -6,
+                "timestamp": 1797112800000
               },
               "formation": {
-                "index": 23,
-                "closed_index": -1,
-                "timestamp": 1797098400000
+                "index": 21,
+                "closed_index": -3,
+                "timestamp": 1797123600000
               }
             },
             "origin_candle": {
               "role": "fractal_pivot",
-              "color": "yellow",
-              "index": 14,
-              "closed_index": -10,
-              "timestamp": 1797066000000
+              "color": "gray",
+              "index": 4,
+              "closed_index": -20,
+              "timestamp": 1797062400000
+            }
+          },
+          {
+            "source_kind": "fvg",
+            "signal_type": "FVG Long",
+            "detail_type": "FF_bull",
+            "side": "long",
+            "candles_ago": 3,
+            "entry": 451.91,
+            "stop_loss": 447.74,
+            "sl_percent": 0.9,
+            "snr_candles": {
+              "color": "blue",
+              "kl_left": {
+                "index": 17,
+                "closed_index": -7,
+                "timestamp": 1797109200000
+              },
+              "kl_right": {
+                "index": 18,
+                "closed_index": -6,
+                "timestamp": 1797112800000
+              },
+              "formation": {
+                "index": 21,
+                "closed_index": -3,
+                "timestamp": 1797123600000
+              }
+            },
+            "origin_candle": {
+              "role": "fvg_c2",
+              "color": "gray",
+              "index": 16,
+              "closed_index": -8,
+              "timestamp": 1797105600000
             }
           }
         ]
@@ -441,43 +512,7 @@
         "symbol": "BTC-USDT",
         "timeframe": "4h",
         "unclosed_candle_excluded": true,
-        "selected": [
-          {
-            "source_kind": "fractal",
-            "signal_type": "FL",
-            "detail_type": "FL",
-            "side": "long",
-            "candles_ago": 5,
-            "entry": 46922.4,
-            "stop_loss": 45645.0,
-            "sl_percent": 2.7,
-            "snr_candles": {
-              "color": "blue",
-              "kl_left": {
-                "index": 16,
-                "closed_index": -8,
-                "timestamp": 1796976000000
-              },
-              "kl_right": {
-                "index": 17,
-                "closed_index": -7,
-                "timestamp": 1796990400000
-              },
-              "formation": {
-                "index": 19,
-                "closed_index": -5,
-                "timestamp": 1797019200000
-              }
-            },
-            "origin_candle": {
-              "role": "fractal_pivot",
-              "color": "gray",
-              "index": 15,
-              "closed_index": -9,
-              "timestamp": 1796961600000
-            }
-          }
-        ]
+        "selected": []
       },
       "1d": {
         "symbol": "BTC-USDT",
@@ -494,37 +529,37 @@
         "selected": [
           {
             "source_kind": "fractal",
-            "signal_type": "FH",
-            "detail_type": "FH",
-            "side": "short",
-            "candles_ago": 1,
-            "entry": 28.16,
-            "stop_loss": 28.52,
-            "sl_percent": 1.3,
+            "signal_type": "FL",
+            "detail_type": "FL",
+            "side": "long",
+            "candles_ago": 4,
+            "entry": 28.33,
+            "stop_loss": 27.8,
+            "sl_percent": 1.9,
             "snr_candles": {
-              "color": "red",
+              "color": "blue",
               "kl_left": {
                 "index": 17,
                 "closed_index": -7,
-                "timestamp": 1797076800000
+                "timestamp": 1797109200000
               },
               "kl_right": {
                 "index": 18,
                 "closed_index": -6,
-                "timestamp": 1797080400000
+                "timestamp": 1797112800000
               },
               "formation": {
-                "index": 23,
-                "closed_index": -1,
-                "timestamp": 1797098400000
+                "index": 20,
+                "closed_index": -4,
+                "timestamp": 1797120000000
               }
             },
             "origin_candle": {
               "role": "fractal_pivot",
-              "color": "yellow",
-              "index": 16,
-              "closed_index": -8,
-              "timestamp": 1797073200000
+              "color": "gray",
+              "index": 5,
+              "closed_index": -19,
+              "timestamp": 1797066000000
             }
           }
         ]
@@ -550,37 +585,37 @@
         "selected": [
           {
             "source_kind": "fractal",
-            "signal_type": "FH",
-            "detail_type": "FH",
-            "side": "short",
-            "candles_ago": 1,
-            "entry": 0.0476,
-            "stop_loss": 0.04813,
+            "signal_type": "FL",
+            "detail_type": "FL",
+            "side": "long",
+            "candles_ago": 4,
+            "entry": 0.04775,
+            "stop_loss": 0.04723,
             "sl_percent": 1.1,
             "snr_candles": {
-              "color": "red",
+              "color": "blue",
               "kl_left": {
-                "index": 16,
-                "closed_index": -8,
-                "timestamp": 1797073200000
+                "index": 18,
+                "closed_index": -6,
+                "timestamp": 1797112800000
               },
               "kl_right": {
-                "index": 17,
-                "closed_index": -7,
-                "timestamp": 1797076800000
+                "index": 19,
+                "closed_index": -5,
+                "timestamp": 1797116400000
               },
               "formation": {
-                "index": 23,
-                "closed_index": -1,
-                "timestamp": 1797098400000
+                "index": 20,
+                "closed_index": -4,
+                "timestamp": 1797120000000
               }
             },
             "origin_candle": {
               "role": "fractal_pivot",
-              "color": "yellow",
-              "index": 9,
-              "closed_index": -15,
-              "timestamp": 1797048000000
+              "color": "gray",
+              "index": 15,
+              "closed_index": -9,
+              "timestamp": 1797102000000
             }
           }
         ]
@@ -593,35 +628,35 @@
           {
             "source_kind": "fvg",
             "signal_type": "FVG Long",
-            "detail_type": "IMB_bull",
+            "detail_type": "FF_bull",
             "side": "long",
             "candles_ago": 1,
-            "entry": 0.04772,
-            "stop_loss": 0.04754,
-            "sl_percent": 0.4,
+            "entry": 0.04786,
+            "stop_loss": 0.04723,
+            "sl_percent": 1.3,
             "snr_candles": {
               "color": "blue",
               "kl_left": {
                 "index": 20,
                 "closed_index": -4,
-                "timestamp": 1797033600000
+                "timestamp": 1797076800000
               },
               "kl_right": {
                 "index": 21,
                 "closed_index": -3,
-                "timestamp": 1797048000000
+                "timestamp": 1797091200000
               },
               "formation": {
                 "index": 23,
                 "closed_index": -1,
-                "timestamp": 1797076800000
+                "timestamp": 1797120000000
               }
             },
             "origin_candle": {
               "role": "fvg_c2",
               "color": "gray",
-              "index": 20,
-              "closed_index": -4,
+              "index": 17,
+              "closed_index": -7,
               "timestamp": 1797033600000
             }
           }
@@ -645,34 +680,69 @@
             "signal_type": "FL",
             "detail_type": "FL",
             "side": "long",
-            "candles_ago": 5,
-            "entry": 0.541,
-            "stop_loss": 0.5339,
-            "sl_percent": 1.3,
+            "candles_ago": 4,
+            "entry": 0.5411,
+            "stop_loss": 0.5345,
+            "sl_percent": 1.2,
             "snr_candles": {
               "color": "blue",
               "kl_left": {
-                "index": 12,
-                "closed_index": -12,
-                "timestamp": 1797058800000
+                "index": 17,
+                "closed_index": -7,
+                "timestamp": 1797109200000
               },
               "kl_right": {
-                "index": 13,
-                "closed_index": -11,
-                "timestamp": 1797062400000
+                "index": 18,
+                "closed_index": -6,
+                "timestamp": 1797112800000
               },
               "formation": {
-                "index": 19,
-                "closed_index": -5,
-                "timestamp": 1797084000000
+                "index": 20,
+                "closed_index": -4,
+                "timestamp": 1797120000000
               }
             },
             "origin_candle": {
               "role": "fractal_pivot",
               "color": "gray",
-              "index": 3,
-              "closed_index": -21,
-              "timestamp": 1797026400000
+              "index": 15,
+              "closed_index": -9,
+              "timestamp": 1797102000000
+            }
+          },
+          {
+            "source_kind": "fvg",
+            "signal_type": "FVG Long",
+            "detail_type": "FF_bull",
+            "side": "long",
+            "candles_ago": 4,
+            "entry": 0.5411,
+            "stop_loss": 0.5345,
+            "sl_percent": 1.2,
+            "snr_candles": {
+              "color": "blue",
+              "kl_left": {
+                "index": 17,
+                "closed_index": -7,
+                "timestamp": 1797109200000
+              },
+              "kl_right": {
+                "index": 18,
+                "closed_index": -6,
+                "timestamp": 1797112800000
+              },
+              "formation": {
+                "index": 20,
+                "closed_index": -4,
+                "timestamp": 1797120000000
+              }
+            },
+            "origin_candle": {
+              "role": "fvg_c2",
+              "color": "gray",
+              "index": 8,
+              "closed_index": -16,
+              "timestamp": 1797076800000
             }
           }
         ]
@@ -681,7 +751,43 @@
         "symbol": "DOT-USDT",
         "timeframe": "4h",
         "unclosed_candle_excluded": true,
-        "selected": []
+        "selected": [
+          {
+            "source_kind": "fractal",
+            "signal_type": "FL",
+            "detail_type": "FL",
+            "side": "long",
+            "candles_ago": 1,
+            "entry": 0.5471,
+            "stop_loss": 0.5339,
+            "sl_percent": 2.4,
+            "snr_candles": {
+              "color": "blue",
+              "kl_left": {
+                "index": 17,
+                "closed_index": -7,
+                "timestamp": 1797033600000
+              },
+              "kl_right": {
+                "index": 18,
+                "closed_index": -6,
+                "timestamp": 1797048000000
+              },
+              "formation": {
+                "index": 23,
+                "closed_index": -1,
+                "timestamp": 1797120000000
+              }
+            },
+            "origin_candle": {
+              "role": "fractal_pivot",
+              "color": "gray",
+              "index": 16,
+              "closed_index": -8,
+              "timestamp": 1797019200000
+            }
+          }
+        ]
       },
       "1d": {
         "symbol": "DOT-USDT",
@@ -698,37 +804,37 @@
         "selected": [
           {
             "source_kind": "fractal",
-            "signal_type": "FH",
-            "detail_type": "FH",
-            "side": "short",
-            "candles_ago": 1,
-            "entry": 4.618,
-            "stop_loss": 4.658,
-            "sl_percent": 0.9,
+            "signal_type": "FL",
+            "detail_type": "FL",
+            "side": "long",
+            "candles_ago": 4,
+            "entry": 4.655,
+            "stop_loss": 4.617,
+            "sl_percent": 0.8,
             "snr_candles": {
-              "color": "red",
+              "color": "blue",
               "kl_left": {
-                "index": 20,
-                "closed_index": -4,
-                "timestamp": 1797087600000
+                "index": 18,
+                "closed_index": -6,
+                "timestamp": 1797112800000
               },
               "kl_right": {
-                "index": 21,
-                "closed_index": -3,
-                "timestamp": 1797091200000
+                "index": 19,
+                "closed_index": -5,
+                "timestamp": 1797116400000
               },
               "formation": {
-                "index": 23,
-                "closed_index": -1,
-                "timestamp": 1797098400000
+                "index": 20,
+                "closed_index": -4,
+                "timestamp": 1797120000000
               }
             },
             "origin_candle": {
               "role": "fractal_pivot",
-              "color": "yellow",
-              "index": 19,
-              "closed_index": -5,
-              "timestamp": 1797084000000
+              "color": "gray",
+              "index": 17,
+              "closed_index": -7,
+              "timestamp": 1797109200000
             }
           }
         ]
@@ -754,37 +860,72 @@
         "selected": [
           {
             "source_kind": "fractal",
-            "signal_type": "FH",
-            "detail_type": "FH",
-            "side": "short",
-            "candles_ago": 1,
-            "entry": 1462.41,
-            "stop_loss": 1478.0,
-            "sl_percent": 1.1,
+            "signal_type": "FL",
+            "detail_type": "FL",
+            "side": "long",
+            "candles_ago": 2,
+            "entry": 1468.19,
+            "stop_loss": 1451.17,
+            "sl_percent": 1.2,
             "snr_candles": {
-              "color": "red",
+              "color": "blue",
               "kl_left": {
-                "index": 14,
-                "closed_index": -10,
-                "timestamp": 1797066000000
+                "index": 18,
+                "closed_index": -6,
+                "timestamp": 1797112800000
               },
               "kl_right": {
-                "index": 15,
-                "closed_index": -9,
-                "timestamp": 1797069600000
+                "index": 19,
+                "closed_index": -5,
+                "timestamp": 1797116400000
               },
               "formation": {
-                "index": 23,
-                "closed_index": -1,
-                "timestamp": 1797098400000
+                "index": 22,
+                "closed_index": -2,
+                "timestamp": 1797127200000
               }
             },
             "origin_candle": {
               "role": "fractal_pivot",
-              "color": "yellow",
-              "index": 14,
-              "closed_index": -10,
-              "timestamp": 1797066000000
+              "color": "gray",
+              "index": 1,
+              "closed_index": -23,
+              "timestamp": 1797051600000
+            }
+          },
+          {
+            "source_kind": "fvg",
+            "signal_type": "FVG Long",
+            "detail_type": "FF_bull",
+            "side": "long",
+            "candles_ago": 2,
+            "entry": 1468.19,
+            "stop_loss": 1451.17,
+            "sl_percent": 1.2,
+            "snr_candles": {
+              "color": "blue",
+              "kl_left": {
+                "index": 18,
+                "closed_index": -6,
+                "timestamp": 1797112800000
+              },
+              "kl_right": {
+                "index": 19,
+                "closed_index": -5,
+                "timestamp": 1797116400000
+              },
+              "formation": {
+                "index": 22,
+                "closed_index": -2,
+                "timestamp": 1797127200000
+              }
+            },
+            "origin_candle": {
+              "role": "fvg_c2",
+              "color": "gray",
+              "index": 17,
+              "closed_index": -7,
+              "timestamp": 1797109200000
             }
           }
         ]
@@ -793,43 +934,7 @@
         "symbol": "ETH-USDT",
         "timeframe": "4h",
         "unclosed_candle_excluded": true,
-        "selected": [
-          {
-            "source_kind": "fractal",
-            "signal_type": "FL",
-            "detail_type": "FL",
-            "side": "long",
-            "candles_ago": 3,
-            "entry": 1458.79,
-            "stop_loss": 1410.78,
-            "sl_percent": 3.3,
-            "snr_candles": {
-              "color": "blue",
-              "kl_left": {
-                "index": 16,
-                "closed_index": -8,
-                "timestamp": 1796976000000
-              },
-              "kl_right": {
-                "index": 17,
-                "closed_index": -7,
-                "timestamp": 1796990400000
-              },
-              "formation": {
-                "index": 21,
-                "closed_index": -3,
-                "timestamp": 1797048000000
-              }
-            },
-            "origin_candle": {
-              "role": "fractal_pivot",
-              "color": "gray",
-              "index": 15,
-              "closed_index": -9,
-              "timestamp": 1796961600000
-            }
-          }
-        ]
+        "selected": []
       },
       "1d": {
         "symbol": "ETH-USDT",
@@ -850,68 +955,33 @@
             "detail_type": "FH",
             "side": "short",
             "candles_ago": 1,
-            "entry": 0.0854,
-            "stop_loss": 0.0864,
-            "sl_percent": 1.2,
+            "entry": 0.0849,
+            "stop_loss": 0.0862,
+            "sl_percent": 1.5,
             "snr_candles": {
               "color": "red",
               "kl_left": {
-                "index": 20,
-                "closed_index": -4,
-                "timestamp": 1797087600000
+                "index": 19,
+                "closed_index": -5,
+                "timestamp": 1797116400000
               },
               "kl_right": {
-                "index": 21,
-                "closed_index": -3,
-                "timestamp": 1797091200000
+                "index": 20,
+                "closed_index": -4,
+                "timestamp": 1797120000000
               },
               "formation": {
                 "index": 23,
                 "closed_index": -1,
-                "timestamp": 1797098400000
+                "timestamp": 1797130800000
               }
             },
             "origin_candle": {
               "role": "fractal_pivot",
               "color": "yellow",
-              "index": 19,
-              "closed_index": -5,
-              "timestamp": 1797084000000
-            }
-          },
-          {
-            "source_kind": "fvg",
-            "signal_type": "FVG Short",
-            "detail_type": "FF_bear",
-            "side": "short",
-            "candles_ago": 1,
-            "entry": 0.0854,
-            "stop_loss": 0.0864,
-            "sl_percent": 1.2,
-            "snr_candles": {
-              "color": "red",
-              "kl_left": {
-                "index": 20,
-                "closed_index": -4,
-                "timestamp": 1797087600000
-              },
-              "kl_right": {
-                "index": 21,
-                "closed_index": -3,
-                "timestamp": 1797091200000
-              },
-              "formation": {
-                "index": 23,
-                "closed_index": -1,
-                "timestamp": 1797098400000
-              }
-            },
-            "origin_candle": {
-              "role": "fvg_c2",
-              "color": "yellow",
-              "index": 10,
-              "closed_index": -14,
-              "timestamp": 1797051600000
+              "index": 16,
+              "closed_index": -8,
+              "timestamp": 1797105600000
             }
           }
         ]
@@ -937,37 +1007,37 @@
         "selected": [
           {
             "source_kind": "fractal",
-            "signal_type": "FL",
-            "detail_type": "FL",
-            "side": "long",
-            "candles_ago": 5,
-            "entry": 0.3919,
-            "stop_loss": 0.388,
-            "sl_percent": 1.0,
+            "signal_type": "FH",
+            "detail_type": "FH",
+            "side": "short",
+            "candles_ago": 1,
+            "entry": 0.394,
+            "stop_loss": 0.3975,
+            "sl_percent": 0.9,
             "snr_candles": {
-              "color": "blue",
+              "color": "red",
               "kl_left": {
-                "index": 14,
-                "closed_index": -10,
-                "timestamp": 1797066000000
+                "index": 21,
+                "closed_index": -3,
+                "timestamp": 1797123600000
               },
               "kl_right": {
-                "index": 15,
-                "closed_index": -9,
-                "timestamp": 1797069600000
+                "index": 22,
+                "closed_index": -2,
+                "timestamp": 1797127200000
               },
               "formation": {
-                "index": 19,
-                "closed_index": -5,
-                "timestamp": 1797084000000
+                "index": 23,
+                "closed_index": -1,
+                "timestamp": 1797130800000
               }
             },
             "origin_candle": {
               "role": "fractal_pivot",
-              "color": "gray",
-              "index": 13,
-              "closed_index": -11,
-              "timestamp": 1797062400000
+              "color": "yellow",
+              "index": 20,
+              "closed_index": -4,
+              "timestamp": 1797120000000
             }
           }
         ]
@@ -993,37 +1063,72 @@
         "selected": [
           {
             "source_kind": "fractal",
-            "signal_type": "FH",
-            "detail_type": "FH",
-            "side": "short",
-            "candles_ago": 3,
-            "entry": 60.035,
-            "stop_loss": 60.607,
-            "sl_percent": 1.0,
+            "signal_type": "FL",
+            "detail_type": "FL",
+            "side": "long",
+            "candles_ago": 2,
+            "entry": 59.842,
+            "stop_loss": 59.008,
+            "sl_percent": 1.4,
             "snr_candles": {
-              "color": "red",
+              "color": "blue",
               "kl_left": {
-                "index": 15,
-                "closed_index": -9,
-                "timestamp": 1797069600000
+                "index": 18,
+                "closed_index": -6,
+                "timestamp": 1797112800000
               },
               "kl_right": {
-                "index": 16,
-                "closed_index": -8,
-                "timestamp": 1797073200000
+                "index": 19,
+                "closed_index": -5,
+                "timestamp": 1797116400000
               },
               "formation": {
-                "index": 21,
-                "closed_index": -3,
-                "timestamp": 1797091200000
+                "index": 22,
+                "closed_index": -2,
+                "timestamp": 1797127200000
               }
             },
             "origin_candle": {
               "role": "fractal_pivot",
-              "color": "yellow",
-              "index": 12,
-              "closed_index": -12,
-              "timestamp": 1797058800000
+              "color": "gray",
+              "index": 14,
+              "closed_index": -10,
+              "timestamp": 1797098400000
+            }
+          },
+          {
+            "source_kind": "fvg",
+            "signal_type": "FVG Long",
+            "detail_type": "FF_bull",
+            "side": "long",
+            "candles_ago": 2,
+            "entry": 59.842,
+            "stop_loss": 59.008,
+            "sl_percent": 1.4,
+            "snr_candles": {
+              "color": "blue",
+              "kl_left": {
+                "index": 18,
+                "closed_index": -6,
+                "timestamp": 1797112800000
+              },
+              "kl_right": {
+                "index": 19,
+                "closed_index": -5,
+                "timestamp": 1797116400000
+              },
+              "formation": {
+                "index": 22,
+                "closed_index": -2,
+                "timestamp": 1797127200000
+              }
+            },
+            "origin_candle": {
+              "role": "fvg_c2",
+              "color": "gray",
+              "index": 17,
+              "closed_index": -7,
+              "timestamp": 1797109200000
             }
           }
         ]
@@ -1032,43 +1137,7 @@
         "symbol": "HYPE-USDT",
         "timeframe": "4h",
         "unclosed_candle_excluded": true,
-        "selected": [
-          {
-            "source_kind": "fractal",
-            "signal_type": "FL",
-            "detail_type": "FL",
-            "side": "long",
-            "candles_ago": 5,
-            "entry": 58.98,
-            "stop_loss": 57.521,
-            "sl_percent": 2.5,
-            "snr_candles": {
-              "color": "blue",
-              "kl_left": {
-                "index": 16,
-                "closed_index": -8,
-                "timestamp": 1796976000000
-              },
-              "kl_right": {
-                "index": 17,
-                "closed_index": -7,
-                "timestamp": 1796990400000
-              },
-              "formation": {
-                "index": 19,
-                "closed_index": -5,
-                "timestamp": 1797019200000
-              }
-            },
-            "origin_candle": {
-              "role": "fractal_pivot",
-              "color": "gray",
-              "index": 2,
-              "closed_index": -22,
-              "timestamp": 1796774400000
-            }
-          }
-        ]
+        "selected": []
       },
       "1d": {
         "symbol": "HYPE-USDT",
@@ -1082,78 +1151,7 @@
         "symbol": "INJ-USDT",
         "timeframe": "1h",
         "unclosed_candle_excluded": true,
-        "selected": [
-          {
-            "source_kind": "fractal",
-            "signal_type": "FH",
-            "detail_type": "FH",
-            "side": "short",
-            "candles_ago": 2,
-            "entry": 4.863,
-            "stop_loss": 4.915,
-            "sl_percent": 1.1,
-            "snr_candles": {
-              "color": "red",
-              "kl_left": {
-                "index": 18,
-                "closed_index": -6,
-                "timestamp": 1797080400000
-              },
-              "kl_right": {
-                "index": 19,
-                "closed_index": -5,
-                "timestamp": 1797084000000
-              },
-              "formation": {
-                "index": 22,
-                "closed_index": -2,
-                "timestamp": 1797094800000
-              }
-            },
-            "origin_candle": {
-              "role": "fractal_pivot",
-              "color": "yellow",
-              "index": 17,
-              "closed_index": -7,
-              "timestamp": 1797076800000
-            }
-          },
-          {
-            "source_kind": "fvg",
-            "signal_type": "FVG Short",
-            "detail_type": "FF_bear",
-            "side": "short",
-            "candles_ago": 2,
-            "entry": 4.863,
-            "stop_loss": 4.915,
-            "sl_percent": 1.1,
-            "snr_candles": {
-              "color": "red",
-              "kl_left": {
-                "index": 18,
-                "closed_index": -6,
-                "timestamp": 1797080400000
-              },
-              "kl_right": {
-                "index": 19,
-                "closed_index": -5,
-                "timestamp": 1797084000000
-              },
-              "formation": {
-                "index": 22,
-                "closed_index": -2,
-                "timestamp": 1797094800000
-              }
-            },
-            "origin_candle": {
-              "role": "fvg_c2",
-              "color": "yellow",
-              "index": 12,
-              "closed_index": -12,
-              "timestamp": 1797058800000
-            }
-          }
-        ]
+        "selected": []
       },
       "4h": {
         "symbol": "INJ-USDT",
@@ -1173,43 +1171,7 @@
         "symbol": "JTO-USDT",
         "timeframe": "1h",
         "unclosed_candle_excluded": true,
-        "selected": [
-          {
-            "source_kind": "fractal",
-            "signal_type": "FL",
-            "detail_type": "FL",
-            "side": "long",
-            "candles_ago": 4,
-            "entry": 0.1513,
-            "stop_loss": 0.1503,
-            "sl_percent": 0.7,
-            "snr_candles": {
-              "color": "blue",
-              "kl_left": {
-                "index": 17,
-                "closed_index": -7,
-                "timestamp": 1797076800000
-              },
-              "kl_right": {
-                "index": 18,
-                "closed_index": -6,
-                "timestamp": 1797080400000
-              },
-              "formation": {
-                "index": 20,
-                "closed_index": -4,
-                "timestamp": 1797087600000
-              }
-            },
-            "origin_candle": {
-              "role": "fractal_pivot",
-              "color": "gray",
-              "index": 15,
-              "closed_index": -9,
-              "timestamp": 1797069600000
-            }
-          }
-        ]
+        "selected": []
       },
       "4h": {
         "symbol": "JTO-USDT",
@@ -1229,13 +1191,85 @@
         "symbol": "JUP-USDT",
         "timeframe": "1h",
         "unclosed_candle_excluded": true,
-        "selected": []
+        "selected": [
+          {
+            "source_kind": "fvg",
+            "signal_type": "FVG Short",
+            "detail_type": "FF_bear",
+            "side": "short",
+            "candles_ago": 1,
+            "entry": 0.2002,
+            "stop_loss": 0.2042,
+            "sl_percent": 2.0,
+            "snr_candles": {
+              "color": "red",
+              "kl_left": {
+                "index": 19,
+                "closed_index": -5,
+                "timestamp": 1797116400000
+              },
+              "kl_right": {
+                "index": 20,
+                "closed_index": -4,
+                "timestamp": 1797120000000
+              },
+              "formation": {
+                "index": 23,
+                "closed_index": -1,
+                "timestamp": 1797130800000
+              }
+            },
+            "origin_candle": {
+              "role": "fvg_c2",
+              "color": "yellow",
+              "index": 18,
+              "closed_index": -6,
+              "timestamp": 1797112800000
+            }
+          }
+        ]
       },
       "4h": {
         "symbol": "JUP-USDT",
         "timeframe": "4h",
         "unclosed_candle_excluded": true,
-        "selected": []
+        "selected": [
+          {
+            "source_kind": "fvg",
+            "signal_type": "FVG Long",
+            "detail_type": "FF_bull",
+            "side": "long",
+            "candles_ago": 3,
+            "entry": 0.1961,
+            "stop_loss": 0.192,
+            "sl_percent": 2.1,
+            "snr_candles": {
+              "color": "blue",
+              "kl_left": {
+                "index": 17,
+                "closed_index": -7,
+                "timestamp": 1797033600000
+              },
+              "kl_right": {
+                "index": 18,
+                "closed_index": -6,
+                "timestamp": 1797048000000
+              },
+              "formation": {
+                "index": 21,
+                "closed_index": -3,
+                "timestamp": 1797091200000
+              }
+            },
+            "origin_candle": {
+              "role": "fvg_c2",
+              "color": "gray",
+              "index": 16,
+              "closed_index": -8,
+              "timestamp": 1797019200000
+            }
+          }
+        ]
       },
       "1d": {
         "symbol": "JUP-USDT",
@@ -1251,38 +1285,38 @@
         "unclosed_candle_excluded": true,
         "selected": [
           {
-            "source_kind": "fractal",
-            "signal_type": "FH",
-            "detail_type": "FH",
+            "source_kind": "fvg",
+            "signal_type": "FVG Short",
+            "detail_type": "FF_bear",
             "side": "short",
             "candles_ago": 1,
-            "entry": 0.1866,
-            "stop_loss": 0.188,
-            "sl_percent": 0.8,
+            "entry": 0.1873,
+            "stop_loss": 0.1893,
+            "sl_percent": 1.1,
             "snr_candles": {
               "color": "red",
               "kl_left": {
-                "index": 18,
-                "closed_index": -6,
-                "timestamp": 1797080400000
+                "index": 21,
+                "closed_index": -3,
+                "timestamp": 1797123600000
               },
               "kl_right": {
-                "index": 19,
-                "closed_index": -5,
-                "timestamp": 1797084000000
+                "index": 22,
+                "closed_index": -2,
+                "timestamp": 1797127200000
               },
               "formation": {
                 "index": 23,
                 "closed_index": -1,
-                "timestamp": 1797098400000
+                "timestamp": 1797130800000
               }
             },
             "origin_candle": {
-              "role": "fractal_pivot",
+              "role": "fvg_c2",
               "color": "yellow",
-              "index": 16,
-              "closed_index": -8,
-              "timestamp": 1797073200000
+              "index": 2,
+              "closed_index": -22,
+              "timestamp": 1797055200000
             }
           }
         ]
@@ -1308,72 +1342,37 @@
         "selected": [
           {
             "source_kind": "fractal",
-            "signal_type": "FH",
-            "detail_type": "FH",
-            "side": "short",
-            "candles_ago": 2,
-            "entry": 7.182,
-            "stop_loss": 7.25,
-            "sl_percent": 0.9,
+            "signal_type": "FL",
+            "detail_type": "FL",
+            "side": "long",
+            "candles_ago": 3,
+            "entry": 7.177,
+            "stop_loss": 7.096,
+            "sl_percent": 1.1,
             "snr_candles": {
-              "color": "red",
+              "color": "blue",
               "kl_left": {
-                "index": 18,
-                "closed_index": -6,
-                "timestamp": 1797080400000
+                "index": 17,
+                "closed_index": -7,
+                "timestamp": 1797109200000
               },
               "kl_right": {
-                "index": 19,
-                "closed_index": -5,
-                "timestamp": 1797084000000
+                "index": 18,
+                "closed_index": -6,
+                "timestamp": 1797112800000
               },
               "formation": {
-                "index": 22,
-                "closed_index": -2,
-                "timestamp": 1797094800000
+                "index": 21,
+                "closed_index": -3,
+                "timestamp": 1797123600000
               }
             },
             "origin_candle": {
               "role": "fractal_pivot",
-              "color": "yellow",
-              "index": 18,
-              "closed_index": -6,
-              "timestamp": 1797080400000
-            }
-          },
-          {
-            "source_kind": "fvg",
-            "signal_type": "FVG Short",
-            "detail_type": "FF_bear",
-            "side": "short",
-            "candles_ago": 2,
-            "entry": 7.182,
-            "stop_loss": 7.25,
-            "sl_percent": 0.9,
-            "snr_candles": {
-              "color": "red",
-              "kl_left": {
-                "index": 18,
-                "closed_index": -6,
-                "timestamp": 1797080400000
-              },
-              "kl_right": {
-                "index": 19,
-                "closed_index": -5,
-                "timestamp": 1797084000000
-              },
-              "formation": {
-                "index": 22,
-                "closed_index": -2,
-                "timestamp": 1797094800000
-              }
-            },
-            "origin_candle": {
-              "role": "fvg_c2",
-              "color": "yellow",
-              "index": 14,
-              "closed_index": -10,
-              "timestamp": 1797066000000
+              "color": "gray",
+              "index": 15,
+              "closed_index": -9,
+              "timestamp": 1797102000000
             }
           }
         ]
@@ -1396,43 +1395,7 @@
         "symbol": "LTC-USDT",
         "timeframe": "1h",
         "unclosed_candle_excluded": true,
-        "selected": [
-          {
-            "source_kind": "fvg",
-            "signal_type": "FVG Long",
-            "detail_type": "IMB_bull",
-            "side": "long",
-            "candles_ago": 3,
-            "entry": 39.53,
-            "stop_loss": 39.2,
-            "sl_percent": 0.8,
-            "snr_candles": {
-              "color": "blue",
-              "kl_left": {
-                "index": 19,
-                "closed_index": -5,
-                "timestamp": 1797084000000
-              },
-              "kl_right": {
-                "index": 20,
-                "closed_index": -4,
-                "timestamp": 1797087600000
-              },
-              "formation": {
-                "index": 21,
-                "closed_index": -3,
-                "timestamp": 1797091200000
-              }
-            },
-            "origin_candle": {
-              "role": "fvg_c2",
-              "color": "gray",
-              "index": 19,
-              "closed_index": -5,
-              "timestamp": 1797084000000
-            }
-          }
-        ]
+        "selected": []
       },
       "4h": {
         "symbol": "LTC-USDT",
@@ -1450,33 +1413,33 @@
             "signal_type": "FVG Long",
             "detail_type": "FF_bull",
             "side": "long",
-            "candles_ago": 3,
+            "candles_ago": 4,
             "entry": 35.03,
             "stop_loss": 34.28,
             "sl_percent": 2.1,
             "snr_candles": {
               "color": "blue",
               "kl_left": {
-                "index": 19,
-                "closed_index": -5,
+                "index": 18,
+                "closed_index": -6,
                 "timestamp": 1796601600000
               },
               "kl_right": {
-                "index": 20,
-                "closed_index": -4,
+                "index": 19,
+                "closed_index": -5,
                 "timestamp": 1796688000000
               },
               "formation": {
-                "index": 21,
-                "closed_index": -3,
+                "index": 20,
+                "closed_index": -4,
                 "timestamp": 1796774400000
               }
             },
             "origin_candle": {
               "role": "fvg_c2",
               "color": "gray",
-              "index": 19,
-              "closed_index": -5,
+              "index": 18,
+              "closed_index": -6,
               "timestamp": 1796601600000
             }
           }
@@ -1488,7 +1451,43 @@
         "symbol": "NEAR-USDT",
         "timeframe": "1h",
         "unclosed_candle_excluded": true,
-        "selected": []
+        "selected": [
+          {
+            "source_kind": "fractal",
+            "signal_type": "FL",
+            "detail_type": "FL",
+            "side": "long",
+            "candles_ago": 4,
+            "entry": 2.5,
+            "stop_loss": 2.463,
+            "sl_percent": 1.5,
+            "snr_candles": {
+              "color": "blue",
+              "kl_left": {
+                "index": 18,
+                "closed_index": -6,
+                "timestamp": 1797112800000
+              },
+              "kl_right": {
+                "index": 19,
+                "closed_index": -5,
+                "timestamp": 1797116400000
+              },
+              "formation": {
+                "index": 20,
+                "closed_index": -4,
+                "timestamp": 1797120000000
+              }
+            },
+            "origin_candle": {
+              "role": "fractal_pivot",
+              "color": "gray",
+              "index": 15,
+              "closed_index": -9,
+              "timestamp": 1797102000000
+            }
+          }
+        ]
       },
       "4h": {
         "symbol": "NEAR-USDT",
@@ -1508,43 +1507,7 @@
         "symbol": "POL-USDT",
         "timeframe": "1h",
         "unclosed_candle_excluded": true,
-        "selected": [
-          {
-            "source_kind": "fractal",
-            "signal_type": "FL",
-            "detail_type": "FL",
-            "side": "long",
-            "candles_ago": 5,
-            "entry": 0.06196,
-            "stop_loss": 0.06149,
-            "sl_percent": 0.8,
-            "snr_candles": {
-              "color": "blue",
-              "kl_left": {
-                "index": 12,
-                "closed_index": -12,
-                "timestamp": 1797058800000
-              },
-              "kl_right": {
-                "index": 13,
-                "closed_index": -11,
-                "timestamp": 1797062400000
-              },
-              "formation": {
-                "index": 19,
-                "closed_index": -5,
-                "timestamp": 1797084000000
-              }
-            },
-            "origin_candle": {
-              "role": "fractal_pivot",
-              "color": "gray",
-              "index": 12,
-              "closed_index": -12,
-              "timestamp": 1797058800000
-            }
-          }
-        ]
+        "selected": []
       },
       "4h": {
         "symbol": "POL-USDT",
@@ -1564,43 +1527,7 @@
         "symbol": "SOL-USDT",
         "timeframe": "1h",
         "unclosed_candle_excluded": true,
-        "selected": [
-          {
-            "source_kind": "fractal",
-            "signal_type": "FH",
-            "detail_type": "FH",
-            "side": "short",
-            "candles_ago": 3,
-            "entry": 57.899,
-            "stop_loss": 58.32,
-            "sl_percent": 0.7,
-            "snr_candles": {
-              "color": "red",
-              "kl_left": {
-                "index": 17,
-                "closed_index": -7,
-                "timestamp": 1797076800000
-              },
-              "kl_right": {
-                "index": 18,
-                "closed_index": -6,
-                "timestamp": 1797080400000
-              },
-              "formation": {
-                "index": 21,
-                "closed_index": -3,
-                "timestamp": 1797091200000
-              }
-            },
-            "origin_candle": {
-              "role": "fractal_pivot",
-              "color": "yellow",
-              "index": 17,
-              "closed_index": -7,
-              "timestamp": 1797076800000
-            }
-          }
-        ]
+        "selected": []
       },
       "4h": {
         "symbol": "SOL-USDT",
@@ -1627,33 +1554,33 @@
             "detail_type": "FH",
             "side": "short",
             "candles_ago": 1,
-            "entry": 0.5822,
-            "stop_loss": 0.5896,
-            "sl_percent": 1.3,
+            "entry": 0.5807,
+            "stop_loss": 0.5848,
+            "sl_percent": 0.7,
             "snr_candles": {
               "color": "red",
               "kl_left": {
-                "index": 18,
-                "closed_index": -6,
-                "timestamp": 1797080400000
+                "index": 21,
+                "closed_index": -3,
+                "timestamp": 1797123600000
               },
               "kl_right": {
-                "index": 19,
-                "closed_index": -5,
-                "timestamp": 1797084000000
+                "index": 22,
+                "closed_index": -2,
+                "timestamp": 1797127200000
               },
               "formation": {
                 "index": 23,
                 "closed_index": -1,
-                "timestamp": 1797098400000
+                "timestamp": 1797130800000
               }
             },
             "origin_candle": {
               "role": "fractal_pivot",
               "color": "yellow",
-              "index": 10,
-              "closed_index": -14,
-              "timestamp": 1797051600000
+              "index": 17,
+              "closed_index": -7,
+              "timestamp": 1797109200000
             }
           }
         ]
@@ -1664,38 +1591,73 @@
         "unclosed_candle_excluded": true,
         "selected": [
           {
-            "source_kind": "fvg",
-            "signal_type": "FVG Long",
-            "detail_type": "IMB_bull",
-            "side": "long",
-            "candles_ago": 1,
-            "entry": 0.5835,
-            "stop_loss": 0.5794,
-            "sl_percent": 0.7,
+            "source_kind": "fractal",
+            "signal_type": "FH",
+            "detail_type": "FH",
+            "side": "short",
+            "candles_ago": 3,
+            "entry": 0.5827,
+            "stop_loss": 0.5896,
+            "sl_percent": 1.2,
             "snr_candles": {
-              "color": "blue",
+              "color": "red",
               "kl_left": {
-                "index": 21,
-                "closed_index": -3,
-                "timestamp": 1797048000000
-              },
-              "kl_right": {
-                "index": 22,
-                "closed_index": -2,
+                "index": 19,
+                "closed_index": -5,
                 "timestamp": 1797062400000
               },
-              "formation": {
-                "index": 23,
-                "closed_index": -1,
+              "kl_right": {
+                "index": 20,
+                "closed_index": -4,
                 "timestamp": 1797076800000
+              },
+              "formation": {
+                "index": 21,
+                "closed_index": -3,
+                "timestamp": 1797091200000
+              }
+            },
+            "origin_candle": {
+              "role": "fractal_pivot",
+              "color": "yellow",
+              "index": 18,
+              "closed_index": -6,
+              "timestamp": 1797048000000
+            }
+          },
+          {
+            "source_kind": "fvg",
+            "signal_type": "FVG Short",
+            "detail_type": "FF_bear",
+            "side": "short",
+            "candles_ago": 3,
+            "entry": 0.5827,
+            "stop_loss": 0.5896,
+            "sl_percent": 1.2,
+            "snr_candles": {
+              "color": "red",
+              "kl_left": {
+                "index": 19,
+                "closed_index": -5,
+                "timestamp": 1797062400000
+              },
+              "kl_right": {
+                "index": 20,
+                "closed_index": -4,
+                "timestamp": 1797076800000
+              },
+              "formation": {
+                "index": 21,
+                "closed_index": -3,
+                "timestamp": 1797091200000
               }
             },
             "origin_candle": {
               "role": "fvg_c2",
-              "color": "gray",
-              "index": 20,
-              "closed_index": -4,
-              "timestamp": 1797033600000
+              "color": "yellow",
+              "index": 9,
+              "closed_index": -15,
+              "timestamp": 1796918400000
             }
           }
         ]
@@ -1712,43 +1674,7 @@
         "symbol": "TAO-USDT",
         "timeframe": "1h",
         "unclosed_candle_excluded": true,
-        "selected": [
-          {
-            "source_kind": "fractal",
-            "signal_type": "FL",
-            "detail_type": "FL",
-            "side": "long",
-            "candles_ago": 5,
-            "entry": 147.8,
-            "stop_loss": 145.47,
-            "sl_percent": 1.6,
-            "snr_candles": {
-              "color": "blue",
-              "kl_left": {
-                "index": 11,
-                "closed_index": -13,
-                "timestamp": 1797055200000
-              },
-              "kl_right": {
-                "index": 12,
-                "closed_index": -12,
-                "timestamp": 1797058800000
-              },
-              "formation": {
-                "index": 19,
-                "closed_index": -5,
-                "timestamp": 1797084000000
-              }
-            },
-            "origin_candle": {
-              "role": "fractal_pivot",
-              "color": "gray",
-              "index": 7,
-              "closed_index": -17,
-              "timestamp": 1797040800000
-            }
-          }
-        ]
+        "selected": []
       },
       "4h": {
         "symbol": "TAO-USDT",
@@ -1760,33 +1686,33 @@
             "signal_type": "FVG Long",
             "detail_type": "FF_bull",
             "side": "long",
-            "candles_ago": 1,
+            "candles_ago": 4,
             "entry": 147.48,
             "stop_loss": 145.47,
             "sl_percent": 1.4,
             "snr_candles": {
               "color": "blue",
               "kl_left": {
-                "index": 21,
-                "closed_index": -3,
+                "index": 18,
+                "closed_index": -6,
                 "timestamp": 1797048000000
               },
               "kl_right": {
-                "index": 22,
-                "closed_index": -2,
+                "index": 19,
+                "closed_index": -5,
                 "timestamp": 1797062400000
               },
               "formation": {
-                "index": 23,
-                "closed_index": -1,
+                "index": 20,
+                "closed_index": -4,
                 "timestamp": 1797076800000
               }
             },
             "origin_candle": {
               "role": "fvg_c2",
               "color": "gray",
-              "index": 20,
-              "closed_index": -4,
+              "index": 17,
+              "closed_index": -7,
               "timestamp": 1797033600000
             }
           }
@@ -1811,33 +1737,33 @@
             "detail_type": "FL",
             "side": "long",
             "candles_ago": 4,
-            "entry": 3.802,
-            "stop_loss": 3.771,
-            "sl_percent": 0.8,
+            "entry": 3.821,
+            "stop_loss": 3.764,
+            "sl_percent": 1.5,
             "snr_candles": {
               "color": "blue",
               "kl_left": {
-                "index": 15,
-                "closed_index": -9,
-                "timestamp": 1797069600000
+                "index": 17,
+                "closed_index": -7,
+                "timestamp": 1797109200000
               },
               "kl_right": {
-                "index": 16,
-                "closed_index": -8,
-                "timestamp": 1797073200000
+                "index": 18,
+                "closed_index": -6,
+                "timestamp": 1797112800000
               },
               "formation": {
                 "index": 20,
                 "closed_index": -4,
-                "timestamp": 1797087600000
+                "timestamp": 1797120000000
               }
             },
             "origin_candle": {
               "role": "fractal_pivot",
               "color": "gray",
-              "index": 13,
-              "closed_index": -11,
-              "timestamp": 1797062400000
+              "index": 9,
+              "closed_index": -15,
+              "timestamp": 1797080400000
             }
           }
         ]
@@ -1846,7 +1772,43 @@
         "symbol": "UNI-USDT",
         "timeframe": "4h",
         "unclosed_candle_excluded": true,
-        "selected": []
+        "selected": [
+          {
+            "source_kind": "fractal",
+            "signal_type": "FL",
+            "detail_type": "FL",
+            "side": "long",
+            "candles_ago": 1,
+            "entry": 3.808,
+            "stop_loss": 3.764,
+            "sl_percent": 1.2,
+            "snr_candles": {
+              "color": "blue",
+              "kl_left": {
+                "index": 21,
+                "closed_index": -3,
+                "timestamp": 1797091200000
+              },
+              "kl_right": {
+                "index": 22,
+                "closed_index": -2,
+                "timestamp": 1797105600000
+              },
+              "formation": {
+                "index": 23,
+                "closed_index": -1,
+                "timestamp": 1797120000000
+              }
+            },
+            "origin_candle": {
+              "role": "fractal_pivot",
+              "color": "gray",
+              "index": 20,
+              "closed_index": -4,
+              "timestamp": 1797076800000
+            }
+          }
+        ]
       },
       "1d": {
         "symbol": "UNI-USDT",
@@ -1867,33 +1829,68 @@
             "detail_type": "FH",
             "side": "short",
             "candles_ago": 1,
-            "entry": 0.1131,
-            "stop_loss": 0.1138,
-            "sl_percent": 0.6,
+            "entry": 0.1127,
+            "stop_loss": 0.1144,
+            "sl_percent": 1.5,
             "snr_candles": {
               "color": "red",
               "kl_left": {
-                "index": 20,
-                "closed_index": -4,
-                "timestamp": 1797087600000
-              },
-              "kl_right": {
                 "index": 21,
                 "closed_index": -3,
-                "timestamp": 1797091200000
+                "timestamp": 1797123600000
+              },
+              "kl_right": {
+                "index": 22,
+                "closed_index": -2,
+                "timestamp": 1797127200000
               },
               "formation": {
                 "index": 23,
                 "closed_index": -1,
-                "timestamp": 1797098400000
+                "timestamp": 1797130800000
               }
             },
             "origin_candle": {
               "role": "fractal_pivot",
               "color": "yellow",
-              "index": 19,
-              "closed_index": -5,
-              "timestamp": 1797084000000
+              "index": 12,
+              "closed_index": -12,
+              "timestamp": 1797091200000
+            }
+          },
+          {
+            "source_kind": "fvg",
+            "signal_type": "FVG Short",
+            "detail_type": "FF_bear",
+            "side": "short",
+            "candles_ago": 1,
+            "entry": 0.1127,
+            "stop_loss": 0.1144,
+            "sl_percent": 1.5,
+            "snr_candles": {
+              "color": "red",
+              "kl_left": {
+                "index": 21,
+                "closed_index": -3,
+                "timestamp": 1797123600000
+              },
+              "kl_right": {
+                "index": 22,
+                "closed_index": -2,
+                "timestamp": 1797127200000
+              },
+              "formation": {
+                "index": 23,
+                "closed_index": -1,
+                "timestamp": 1797130800000
+              }
+            },
+            "origin_candle": {
+              "role": "fvg_c2",
+              "color": "yellow",
+              "index": 1,
+              "closed_index": -23,
+              "timestamp": 1797051600000
             }
           }
         ]
@@ -1908,7 +1905,43 @@
         "symbol": "WIF-USDT",
         "timeframe": "1d",
         "unclosed_candle_excluded": true,
-        "selected": []
+        "selected": [
+          {
+            "source_kind": "fvg",
+            "signal_type": "FVG Short",
+            "detail_type": "IMB_bear",
+            "side": "short",
+            "candles_ago": 1,
+            "entry": 0.1157,
+            "stop_loss": 0.1211,
+            "sl_percent": 4.7,
+            "snr_candles": {
+              "color": "red",
+              "kl_left": {
+                "index": 20,
+                "closed_index": -4,
+                "timestamp": 1796774400000
+              },
+              "kl_right": {
+                "index": 21,
+                "closed_index": -3,
+                "timestamp": 1796860800000
+              },
+              "formation": {
+                "index": 23,
+                "closed_index": -1,
+                "timestamp": 1797033600000
+              }
+            },
+            "origin_candle": {
+              "role": "fvg_c2",
+              "color": "yellow",
+              "index": 19,
+              "closed_index": -5,
+              "timestamp": 1796688000000
+            }
+          }
+        ]
       }
     },
     "WLD-USDT": {
@@ -1919,37 +1952,37 @@
         "selected": [
           {
             "source_kind": "fractal",
-            "signal_type": "FH",
-            "detail_type": "FH",
-            "side": "short",
-            "candles_ago": 1,
-            "entry": 0.2005,
-            "stop_loss": 0.2026,
-            "sl_percent": 1.0,
+            "signal_type": "FL",
+            "detail_type": "FL",
+            "side": "long",
+            "candles_ago": 4,
+            "entry": 0.202,
+            "stop_loss": 0.1987,
+            "sl_percent": 1.6,
             "snr_candles": {
-              "color": "red",
+              "color": "blue",
               "kl_left": {
-                "index": 18,
-                "closed_index": -6,
-                "timestamp": 1797080400000
+                "index": 17,
+                "closed_index": -7,
+                "timestamp": 1797109200000
               },
               "kl_right": {
-                "index": 19,
-                "closed_index": -5,
-                "timestamp": 1797084000000
+                "index": 18,
+                "closed_index": -6,
+                "timestamp": 1797112800000
               },
               "formation": {
-                "index": 23,
-                "closed_index": -1,
-                "timestamp": 1797098400000
+                "index": 20,
+                "closed_index": -4,
+                "timestamp": 1797120000000
               }
             },
             "origin_candle": {
               "role": "fractal_pivot",
-              "color": "yellow",
-              "index": 17,
-              "closed_index": -7,
-              "timestamp": 1797076800000
+              "color": "gray",
+              "index": 15,
+              "closed_index": -9,
+              "timestamp": 1797102000000
             }
           }
         ]
@@ -1958,43 +1991,7 @@
         "symbol": "WLD-USDT",
         "timeframe": "4h",
         "unclosed_candle_excluded": true,
-        "selected": [
-          {
-            "source_kind": "fractal",
-            "signal_type": "FL",
-            "detail_type": "FL",
-            "side": "long",
-            "candles_ago": 5,
-            "entry": 0.2017,
-            "stop_loss": 0.1954,
-            "sl_percent": 3.1,
-            "snr_candles": {
-              "color": "blue",
-              "kl_left": {
-                "index": 16,
-                "closed_index": -8,
-                "timestamp": 1796976000000
-              },
-              "kl_right": {
-                "index": 17,
-                "closed_index": -7,
-                "timestamp": 1796990400000
-              },
-              "formation": {
-                "index": 19,
-                "closed_index": -5,
-                "timestamp": 1797019200000
-              }
-            },
-            "origin_candle": {
-              "role": "fractal_pivot",
-              "color": "gray",
-              "index": 13,
-              "closed_index": -11,
-              "timestamp": 1796932800000
-            }
-          }
-        ]
+        "selected": []
       },
       "1d": {
         "symbol": "WLD-USDT",
@@ -2008,49 +2005,49 @@
         "symbol": "XLM-USDT",
         "timeframe": "1h",
         "unclosed_candle_excluded": true,
+        "selected": []
+      },
+      "4h": {
+        "symbol": "XLM-USDT",
+        "timeframe": "4h",
+        "unclosed_candle_excluded": true,
         "selected": [
           {
             "source_kind": "fractal",
             "signal_type": "FH",
             "detail_type": "FH",
             "side": "short",
-            "candles_ago": 1,
-            "entry": 0.12285,
+            "candles_ago": 3,
+            "entry": 0.12352,
             "stop_loss": 0.12531,
-            "sl_percent": 2.0,
+            "sl_percent": 1.4,
             "snr_candles": {
               "color": "red",
               "kl_left": {
-                "index": 13,
-                "closed_index": -11,
+                "index": 19,
+                "closed_index": -5,
                 "timestamp": 1797062400000
               },
               "kl_right": {
-                "index": 14,
-                "closed_index": -10,
-                "timestamp": 1797066000000
+                "index": 20,
+                "closed_index": -4,
+                "timestamp": 1797076800000
               },
               "formation": {
-                "index": 23,
-                "closed_index": -1,
-                "timestamp": 1797098400000
+                "index": 21,
+                "closed_index": -3,
+                "timestamp": 1797091200000
               }
             },
             "origin_candle": {
               "role": "fractal_pivot",
               "color": "yellow",
-              "index": 12,
-              "closed_index": -12,
-              "timestamp": 1797058800000
+              "index": 18,
+              "closed_index": -6,
+              "timestamp": 1797048000000
             }
           }
         ]
-      },
-      "4h": {
-        "symbol": "XLM-USDT",
-        "timeframe": "4h",
-        "unclosed_candle_excluded": true,
-        "selected": []
       },
       "1d": {
         "symbol": "XLM-USDT",
@@ -2071,68 +2068,33 @@
             "detail_type": "FL",
             "side": "long",
             "candles_ago": 4,
-            "entry": 333.45,
-            "stop_loss": 324.41,
-            "sl_percent": 2.7,
+            "entry": 338.2,
+            "stop_loss": 333.34,
+            "sl_percent": 1.4,
             "snr_candles": {
               "color": "blue",
               "kl_left": {
-                "index": 15,
-                "closed_index": -9,
-                "timestamp": 1797069600000
+                "index": 18,
+                "closed_index": -6,
+                "timestamp": 1797112800000
               },
               "kl_right": {
-                "index": 16,
-                "closed_index": -8,
-                "timestamp": 1797073200000
+                "index": 19,
+                "closed_index": -5,
+                "timestamp": 1797116400000
               },
               "formation": {
                 "index": 20,
                 "closed_index": -4,
-                "timestamp": 1797087600000
+                "timestamp": 1797120000000
               }
             },
             "origin_candle": {
               "role": "fractal_pivot",
               "color": "gray",
-              "index": 9,
-              "closed_index": -15,
-              "timestamp": 1797048000000
-            }
-          },
-          {
-            "source_kind": "fvg",
-            "signal_type": "FVG Long",
-            "detail_type": "FF_bull",
-            "side": "long",
-            "candles_ago": 4,
-            "entry": 333.45,
-            "stop_loss": 324.41,
-            "sl_percent": 2.7,
-            "snr_candles": {
-              "color": "blue",
-              "kl_left": {
-                "index": 15,
-                "closed_index": -9,
-                "timestamp": 1797069600000
-              },
-              "kl_right": {
-                "index": 16,
-                "closed_index": -8,
-                "timestamp": 1797073200000
-              },
-              "formation": {
-                "index": 20,
-                "closed_index": -4,
-                "timestamp": 1797087600000
-              }
-            },
-            "origin_candle": {
-              "role": "fvg_c2",
-              "color": "gray",
-              "index": 3,
-              "closed_index": -21,
-              "timestamp": 1797026400000
+              "index": 17,
+              "closed_index": -7,
+              "timestamp": 1797109200000
             }
           }
         ]
@@ -2141,7 +2103,43 @@
         "symbol": "XMR-USDT",
         "timeframe": "4h",
         "unclosed_candle_excluded": true,
-        "selected": []
+        "selected": [
+          {
+            "source_kind": "fvg",
+            "signal_type": "FVG Long",
+            "detail_type": "FF_bull",
+            "side": "long",
+            "candles_ago": 3,
+            "entry": 335.76,
+            "stop_loss": 324.41,
+            "sl_percent": 3.4,
+            "snr_candles": {
+              "color": "blue",
+              "kl_left": {
+                "index": 17,
+                "closed_index": -7,
+                "timestamp": 1797033600000
+              },
+              "kl_right": {
+                "index": 18,
+                "closed_index": -6,
+                "timestamp": 1797048000000
+              },
+              "formation": {
+                "index": 21,
+                "closed_index": -3,
+                "timestamp": 1797091200000
+              }
+            },
+            "origin_candle": {
+              "role": "fvg_c2",
+              "color": "gray",
+              "index": 16,
+              "closed_index": -8,
+              "timestamp": 1797019200000
+            }
+          }
+        ]
       },
       "1d": {
         "symbol": "XMR-USDT",
@@ -2161,43 +2159,7 @@
         "symbol": "XRP-USDT",
         "timeframe": "4h",
         "unclosed_candle_excluded": true,
-        "selected": [
-          {
-            "source_kind": "fractal",
-            "signal_type": "FL",
-            "detail_type": "FL",
-            "side": "long",
-            "candles_ago": 2,
-            "entry": 0.7803,
-            "stop_loss": 0.7601,
-            "sl_percent": 2.6,
-            "snr_candles": {
-              "color": "blue",
-              "kl_left": {
-                "index": 16,
-                "closed_index": -8,
-                "timestamp": 1796976000000
-              },
-              "kl_right": {
-                "index": 17,
-                "closed_index": -7,
-                "timestamp": 1796990400000
-              },
-              "formation": {
-                "index": 22,
-                "closed_index": -2,
-                "timestamp": 1797062400000
-              }
-            },
-            "origin_candle": {
-              "role": "fractal_pivot",
-              "color": "gray",
-              "index": 15,
-              "closed_index": -9,
-              "timestamp": 1796961600000
-            }
-          }
-        ]
+        "selected": []
       },
       "1d": {
         "symbol": "XRP-USDT",
@@ -2217,43 +2179,7 @@
         "symbol": "ZEC-USDT",
         "timeframe": "4h",
         "unclosed_candle_excluded": true,
-        "selected": [
-          {
-            "source_kind": "fractal",
-            "signal_type": "FL",
-            "detail_type": "FL",
-            "side": "long",
-            "candles_ago": 4,
-            "entry": 719.33,
-            "stop_loss": 689.17,
-            "sl_percent": 4.2,
-            "snr_candles": {
-              "color": "blue",
-              "kl_left": {
-                "index": 16,
-                "closed_index": -8,
-                "timestamp": 1796976000000
-              },
-              "kl_right": {
-                "index": 17,
-                "closed_index": -7,
-                "timestamp": 1796990400000
-              },
-              "formation": {
-                "index": 20,
-                "closed_index": -4,
-                "timestamp": 1797033600000
-              }
-            },
-            "origin_candle": {
-              "role": "fractal_pivot",
-              "color": "gray",
-              "index": 15,
-              "closed_index": -9,
-              "timestamp": 1796961600000
-            }
-          }
-        ]
+        "selected": []
       },
       "1d": {
         "symbol": "ZEC-USDT",
@@ -2270,37 +2196,37 @@
         "selected": [
           {
             "source_kind": "fractal",
-            "signal_type": "FL",
-            "detail_type": "FL",
-            "side": "long",
-            "candles_ago": 4,
-            "entry": 0.6385,
-            "stop_loss": 0.6295,
-            "sl_percent": 1.4,
+            "signal_type": "FH",
+            "detail_type": "FH",
+            "side": "short",
+            "candles_ago": 1,
+            "entry": 0.6581,
+            "stop_loss": 0.6721,
+            "sl_percent": 2.1,
             "snr_candles": {
-              "color": "blue",
+              "color": "red",
               "kl_left": {
-                "index": 16,
-                "closed_index": -8,
-                "timestamp": 1797073200000
+                "index": 18,
+                "closed_index": -6,
+                "timestamp": 1797112800000
               },
               "kl_right": {
-                "index": 17,
-                "closed_index": -7,
-                "timestamp": 1797076800000
+                "index": 19,
+                "closed_index": -5,
+                "timestamp": 1797116400000
               },
               "formation": {
-                "index": 20,
-                "closed_index": -4,
-                "timestamp": 1797087600000
+                "index": 23,
+                "closed_index": -1,
+                "timestamp": 1797130800000
               }
             },
             "origin_candle": {
               "role": "fractal_pivot",
-              "color": "gray",
-              "index": 11,
-              "closed_index": -13,
-              "timestamp": 1797055200000
+              "color": "yellow",
+              "index": 17,
+              "closed_index": -7,
+              "timestamp": 1797109200000
             }
           }
         ]
